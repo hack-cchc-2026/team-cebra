@@ -1,0 +1,85 @@
+/* Seguimiento de licitaciones: lo propio de esta vista (señales, resultados, radar, panel lateral y columnas de la
+   lista). La cabecera, el resumen, los filtros, el tablero y la tabla vienen de pipeline.css (.vista-pipeline). */
+
+.vista-seguimiento .radar-cierres { margin-bottom: 32px; padding: 22px 24px 16px; border: 1px solid #e8eef4; border-radius: 16px; box-shadow: var(--seg-sombra); }
+.vista-seguimiento .radar-cab { gap: 12px; margin-bottom: 18px; }
+.vista-seguimiento .radar-cab h2 { color: var(--titulo); font-size: 20px; font-weight: 600; }
+.vista-seguimiento .radar-cab h2 .ico { font-size: 22px !important; }
+.vista-seguimiento .radar-cab p { margin-top: 4px; color: var(--suave); font-size: 13px; }
+.vista-seguimiento .radar-leyenda { align-self: center; font-size: 12px; }
+.vista-seguimiento .radar-dias { gap: 6px; }
+.vista-seguimiento .radar-dia { min-height: 66px; gap: 8px; padding: 9px 2px 8px; border-radius: 10px; }
+.vista-seguimiento .radar-dia + .radar-dia::before { display: none; }
+.vista-seguimiento .radar-dia.finde { background: #f5f7fa; }
+.vista-seguimiento .radar-dia.hoy { background: var(--marino); }
+.vista-seguimiento .radar-dia.hoy .radar-fecha, .vista-seguimiento .radar-dia.hoy .radar-fecha small { color: #fff; }
+.vista-seguimiento .radar-fecha { gap: 5px; color: #2a333d; font-size: 19px; font-weight: 600; }
+.vista-seguimiento .radar-fecha small { color: var(--suave); font-size: 10px; font-weight: 600; }
+.vista-seguimiento .radar-puntos { gap: 8px; }
+.vista-seguimiento .radar-punto { position: relative; }
+.vista-seguimiento .radar-punto::after { content: ''; position: absolute; inset: -7px; }
+.vista-seguimiento .radar-proxima { margin-top: 14px; padding-top: 12px; color: var(--suave); font-size: 12px; line-height: 1.6; }
+.vista-seguimiento .radar-proxima strong { color: var(--titulo); font-weight: 700; }
+.vista-seguimiento .radar-proxima .btn-enlace { color: var(--marca-tinta); font-weight: 600; text-decoration: none; }
+.vista-seguimiento .radar-proxima .btn-enlace:hover { text-decoration: underline; }
+
+.vista-seguimiento .senal { gap: 10px; padding: 16px; border: 1px solid #e3eaf2; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgb(42 52 61 / .07); }
+
+.vista-seguimiento .senal-origen { color: #34728b; font-size: 11px; }
+.vista-seguimiento .senal-candidata { padding: 12px; border-radius: 10px; line-height: 1.5; }
+.vista-seguimiento .senal-candidata .btn { min-height: 40px; padding: 8px 10px; }
+
+.vista-seguimiento .zona-resultado { min-height: 82px; padding: 16px 12px; border-radius: 12px; background: #fff; }
+.vista-seguimiento .zona-resultado[aria-selected=true] { background: var(--e-f); }
+.vista-seguimiento .zona-resultado-txt small { font-size: 12px; }
+.vista-seguimiento .zona-resultado-txt strong { font-size: 26px; }
+.vista-seguimiento .ver-historial { min-height: 44px; border: 1px solid #e3eaf2; border-radius: 12px; color: var(--marca-tinta); font-size: 12px; }
+.vista-seguimiento .nueva-senal summary { min-height: 44px; padding-block: 10px; color: var(--marca-tinta); font-weight: 700; }
+.vista-seguimiento .cajon { border-radius: 24px 0 0 24px; box-shadow: -12px 0 50px rgb(0 27 76 / .15); }
+.vista-seguimiento .cajon::backdrop { background: rgb(0 27 76 / .32); backdrop-filter: blur(2px); }
+.vista-seguimiento .cajon-cab { padding: 16px 20px 16px 24px; background: #f5faff; }
+.vista-seguimiento .cajon-cuerpo { gap: 24px; padding: 24px; }
+.vista-seguimiento .cajon-cuerpo h2 { color: var(--titulo); font-size: 23px; line-height: 1.4; font-weight: 700; }
+.vista-seguimiento .cajon-datos { gap: 8px; }
+.vista-seguimiento .cajon-datos div { padding: 12px; border-radius: 12px; background: #f5faff; }
+.vista-seguimiento .cajon section h3 { color: var(--titulo); font-size: 15px; font-weight: 700; }
+.vista-seguimiento .selector-etapa button { min-height: 40px; border-radius: 999px; padding-inline: 14px; font-size: 12px; }
+.vista-seguimiento .cajon :is(select, textarea) { border-color: #ced7e0; border-radius: 12px; }
+.vista-seguimiento .cajon select { min-height: 44px; }
+.vista-seguimiento .pasos-oferta label { min-height: 44px; padding-block: 8px; }
+.vista-seguimiento .cajon-pie { padding: 16px 24px; border-top: 1px solid #e3eaf2; background: #fff; }
+
+@media (max-width: 700px) {
+  .vista-seguimiento .radar-cierres { padding: 20px 16px 16px; margin-bottom: 28px; }
+  .vista-seguimiento .radar-cab { gap: 14px; }
+  .vista-seguimiento .radar-cab h2 { font-size: 19px; }
+  .vista-seguimiento .radar-dias { grid-template-columns: repeat(14, minmax(42px, 1fr)); padding-bottom: 10px; overflow-x: auto; }
+  .vista-seguimiento .senal { padding: 18px; }
+  .vista-seguimiento .cajon { border-radius: 20px 0 0 20px; }
+  .vista-seguimiento .cajon-cuerpo { padding: 20px; }
+  .vista-seguimiento .cajon-datos { grid-template-columns: 1fr; }
+  .vista-seguimiento .cajon-datos div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .vista-seguimiento .cajon-datos dd { max-width: 68%; text-align: right; }
+  .vista-seguimiento .cajon-pie { padding: 16px 20px; }
+  .vista-seguimiento .selector-etapa button { min-height: 44px; }
+}
+
+/* Acentos naranjos discretos: próximos plazos y preparación. Acciones y selección siguen azules. */
+.vista-seguimiento .radar-proxima strong { display: inline-block; margin-right: 4px; padding: 2px 8px; border-radius: 999px; background: var(--acento-fondo); color: var(--acento-texto); font-size: 11px; }
+.vista-seguimiento [data-etapa="preparando"], .vista-seguimiento .carril[data-carril="preparando"] { --e: #d97722; --e-f: #fff2e6; }
+
+/* Lista de licitaciones: ancho de columnas (la primera usa el resto). */
+.vista-seguimiento .tabla-pipeline .col-etapa { width: 184px; }
+.vista-seguimiento .tabla-pipeline .col-responsable { width: 168px; }
+.vista-seguimiento .tabla-pipeline .col-monto { width: 104px; }
+.vista-seguimiento .tabla-pipeline .col-cierre { width: 156px; }
+.vista-seguimiento .tabla-pipeline .col-pasos { width: 120px; }
+.vista-seguimiento .tabla-pipeline .col-score { width: 96px; }
+/* Lo ya resuelto no "lleva días en la etapa": el dato queda en el HTML por si vuelve a una etapa en curso. */
+.vista-seguimiento :is(.tarjeta, .fila-pipeline):is([data-etapa=ganada], [data-etapa=perdida]) .dias-etapa { display: none; }
+@media (max-width: 1180px) {
+  .vista-seguimiento .tabla-pipeline .col-responsable { width: 76px; }
+}
+
+/* El radar queda como apoyo, después del pipeline. */
+.vista-seguimiento .radar-secundario { margin: 32px 0 0; }

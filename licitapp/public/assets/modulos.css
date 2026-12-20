@@ -1,0 +1,333 @@
+/* Lenguaje visual compartido con Seguimiento. Solo el contenido del panel;
+   el menú y la cabecera conservan sus estilos. Seguimiento carga sus ajustes después. */
+main.modulos { background: #f5faff; padding: 32px max(24px, calc((100% - 1520px) / 2)) 48px; }
+.modulos, .modulos :is(.vista-estilos, .comprador-perfil) {
+  --tinta: #2a333d; --suave: #52677b; --tenue: #5b6d80;
+  --linea: #e3eaf2; --linea-suave: #edf1f5; --borde: var(--control-borde); --borde-suave: #dbe4ee;
+  --lienzo: #f5faff; --superficie-2: #f0f6fc; --fuente-cifras: var(--fuente);
+  --modulo-sombra: 0 4px 12px rgb(42 52 61 / .06);
+  --comprador-linea: var(--linea); --comprador-sombra: var(--modulo-sombra);
+  color: var(--tinta);
+}
+.modulos h1 { color: var(--titulo); font-size: clamp(28px, 2.7vw, 38px); line-height: 1.2; font-weight: 300; letter-spacing: -.025em; overflow-wrap: break-word; }
+.modulos :is(h1, h2) b { font-weight: 700; }
+.modulos h2 { color: var(--titulo); font-size: 20px; line-height: 1.35; font-weight: 600; letter-spacing: -.015em; }
+.modulos h3 { color: var(--titulo); }
+.modulos .cabecera { gap: 24px; margin-bottom: 28px; align-items: center; }
+.modulos .cabecera > div:first-child { flex: 1 1 520px; min-width: 0; }
+.modulos .cabecera p { max-width: 780px; margin-top: 10px; color: var(--suave); font-size: 14px; line-height: 1.6; }
+.modulos .cabecera .acciones { flex: 0 1 auto; }
+.modulos .eyebrow { display: block; margin-bottom: 8px; color: var(--suave); font-size: 11px; font-weight: 700; letter-spacing: .09em; }
+.modulos .eyebrow::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--acento); vertical-align: 1px; }
+.modulos .titulo-punto { display: none; }
+.modulos .volver { min-height: 36px; margin-bottom: 16px; align-items: center; color: var(--suave); font-size: 13px; text-decoration: none; }
+.modulos .volver:hover { color: var(--marca); text-decoration: underline; }
+
+/* Acciones y navegación interior. Los estados de decisión conservan sus colores. */
+.modulos .btn { min-height: 44px; max-width: 100%; padding: 10px 20px; border-width: 1px; border-radius: 999px; font-size: 13px; line-height: 1.4; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.modulos .btn.primario { border-color: transparent; background: linear-gradient(105deg, var(--marca), var(--marca-activo)); color: #fff; box-shadow: 0 4px 12px rgb(0 103 216 / .16); }
+.modulos .btn.primario:hover { background: var(--marca-activo); box-shadow: 0 6px 16px rgb(0 103 216 / .2); }
+.modulos .btn.chico { min-height: 40px; padding: 8px 16px; font-size: 12px; }
+.modulos .btn.texto { box-shadow: none; }
+.modulos .btn:disabled, .modulos .btn[aria-disabled=true] { background: #eef1f5; border-color: #dbe4ee; color: #718093; box-shadow: none; }
+.modulos .pestanas { gap: 8px; padding: 2px 2px 8px; border-bottom: 0; scrollbar-width: thin; scrollbar-color: #ced7e0 transparent; }
+.modulos .pestanas a { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border: 1px solid #dbe4ee; border-radius: 999px; background: #fff; color: var(--suave); font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.modulos .pestanas a:hover { border-color: var(--borde-marca); background: #f5faff; color: var(--titulo); }
+.modulos .pestanas a.activa { border-color: var(--borde-marca); background: var(--marca-suave); color: var(--titulo); box-shadow: inset 0 0 0 1px var(--marca-contenedor); }
+.modulos .pestanas a.activa::after { display: none; }
+.modulos .pestanas a span { min-width: 23px; padding: 1px 6px; background: #f0f2f5; color: var(--suave); font-size: 11px; }
+.modulos .pestanas a.activa span { background: #dcedff; color: var(--titulo); }
+.modulos :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--marca); outline-offset: 3px; }
+
+/* Tarjetas, cifras y tablas. */
+.modulos .panel { padding: 24px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: var(--modulo-sombra); }
+.modulos .panel + .panel { margin-top: 20px; }
+.modulos .panel-cab { gap: 12px; margin-bottom: 20px; }
+.modulos .panel-cab p { margin-top: 5px; color: var(--suave); font-size: 13px; line-height: 1.6; }
+.modulos .panel > p { font-size: 14px; line-height: 1.6; }
+.modulos .grilla2 { grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: 24px; }
+.modulos .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.modulos .kpi { display: block; min-height: 152px; padding: 22px 20px 20px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: var(--modulo-sombra); }
+.modulos a.kpi:hover { border-color: var(--borde-marca); box-shadow: 0 6px 18px rgb(0 103 216 / .1); }
+.modulos .kpi-ico { position: absolute; top: 20px; right: 16px; width: 36px; height: 36px; border-radius: 12px; }
+.modulos .kpi-ico:is(.verde, .agua, .violeta, .azul) { background: var(--marca-suave); color: var(--marca); }
+.modulos .kpi-ico.ambar { background: var(--acento-fondo); color: #c05a0c; }
+.modulos .kpi-txt { gap: 0; }
+.modulos .kpi-txt small { min-height: 36px; margin: 0 38px 0 0; color: var(--suave); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.modulos .kpi-txt strong { margin: 8px 0; color: var(--titulo); font-size: clamp(27px, 2.7vw, 36px); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.modulos .kpi-txt > span { margin: 0; padding: 0; color: var(--suave); font-size: 12px; line-height: 1.5; }
+.modulos .kpi-destacado { border-color: var(--marino); background: linear-gradient(120deg, var(--marino), var(--marca-activo)); }
+.modulos .kpi-destacado .kpi-txt strong { color: #fff; }
+.modulos .kpi-destacado .kpi-txt :is(small, span) { color: #fff; }
+.modulos .kpi-destacado .kpi-ico { color: #fff; background: rgb(255 255 255 / .14); }
+/* El hover genérico de a.kpi pinta fondo claro: en la tarjeta destacada el texto blanco desaparecía. Se mantiene el degradado. */
+.modulos a.kpi.kpi-destacado:hover, .modulos .hero-marca + .kpis a.kpi:first-child:hover {
+  border-color: var(--marca-activo); background: linear-gradient(120deg, var(--marino-profundo), var(--marca)); box-shadow: 0 10px 26px rgb(0 103 216 / .28);
+}
+.modulos a.kpi.kpi-destacado::after, .modulos .hero-marca + .kpis a.kpi:first-child::after { background: #fff; }
+.modulos .kpi-destacado .kpi-ir, .modulos .hero-marca + .kpis .kpi:first-child .kpi-ir { color: #fff; }
+.modulos .tabla-env { max-width: 100%; border: 1px solid var(--linea); border-radius: 12px; background: #fff; box-shadow: none; overscroll-behavior-x: contain; }
+.modulos table { font-size: 13px; }
+.modulos table th { padding: 14px 16px; border-color: var(--linea); background: #f5f8fc; color: var(--suave); font-size: 12px; font-weight: 600; }
+.modulos table td { padding: 16px; border-color: var(--linea-suave); line-height: 1.5; }
+.modulos table td small { color: var(--tenue); font-size: 11.5px; line-height: 1.5; }
+.modulos table td a { font-weight: 600; }
+.modulos table tr:hover td { background: #f5faff; }
+.modulos .panel table :is(th, td) { padding: 12px; }
+.modulos .barra-rel-pista { height: 6px; background: #edf3f9; }
+.modulos .barra-rel-pista > span { background: linear-gradient(90deg, var(--marca), var(--secundario-tinta)); }
+.modulos .barra-rel-txt { color: var(--titulo); font-size: 12px; }
+.modulos .pill { min-height: 24px; padding: 3px 9px; border-radius: 8px; font-size: 11.5px; line-height: 1.4; }
+.modulos .pill.ambar { background: var(--acento-fondo); color: var(--acento-texto); }
+.modulos .pill.violeta { background: var(--marca-suave); color: var(--marca-tinta); }
+.modulos .aviso { border-radius: 12px; padding: 16px 18px; font-size: 13px; line-height: 1.6; }
+.modulos .aviso.silencio { background: var(--marca-suave); color: #244d78; }
+.modulos .vacio { padding: 40px 24px; border: 1px solid var(--linea); border-radius: 16px; box-shadow: none; }
+.modulos .vacio h2 { font-size: 21px; }
+.modulos .vacio p { font-size: 14px; }
+.modulos .vacio-icono { width: 56px; height: 56px; border-radius: 16px; background: var(--marca-suave); color: var(--marca); }
+
+/* Filtros y resultados: cada sección conserva su contenido y sus acciones. */
+.modulos .resultados { margin-top: 28px; }
+.modulos .resultados-cab { margin-bottom: 18px; }
+.modulos .resultados-cab h2 { font-size: 26px; font-weight: 300; }
+.modulos .resultados-cab p { color: var(--suave); font-size: 13px; }
+.modulos .lista-filtros { margin-bottom: 16px; padding: 16px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: var(--modulo-sombra); }
+.modulos .lista-filtros .pestanas { margin-bottom: 12px; }
+.modulos .herramientas { width: 100%; margin: 0; gap: 12px; }
+.modulos .herramientas select { flex: 1 1 155px; min-width: 0; max-width: 100%; min-height: 44px; padding-block: 10px; border: 1px solid var(--control-borde); border-radius: 10px; background-color: #fff; color: var(--tinta); font-size: 13px; }
+.modulos .herramientas .buscador { flex: 1.5 1 240px; min-height: 44px; border: 1px solid var(--control-borde); border-radius: 999px; background: #fff; }
+.modulos .herramientas .buscador input { width: 100%; min-width: 0; min-height: 42px; padding: 10px 16px 10px 40px; border: 0; border-radius: inherit; background: transparent; font-size: 14px; box-shadow: none; }
+.modulos .herramientas .buscador:focus-within { border-color: var(--marca); box-shadow: 0 0 0 3px rgb(0 103 216 / .12); }
+.modulos .filtro-plazo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--suave); font-size: 13px; }
+.modulos .resultados-info { flex-wrap: wrap; padding: 0 2px 16px; font-size: 12px; }
+.modulos .resultados-cab2 { padding-block: 16px; }
+.modulos .resultados-ayuda { font-size: 13px; }
+.modulos .lista { gap: 16px; }
+.modulos :is(.op, .res) { padding: 22px 24px 16px; border-color: #e3eaf2; border-radius: 16px; box-shadow: var(--modulo-sombra); }
+.modulos :is(.op, .res):hover { border-color: var(--borde-marca); box-shadow: 0 6px 18px rgb(0 103 216 / .08); }
+.modulos :is(.op, .res) h3 { font-size: 17px; line-height: 1.5; font-weight: 700; }
+.modulos :is(.op, .res) h3 a { color: var(--titulo); }
+.modulos .op-meta { color: var(--suave); font-size: 12px; line-height: 1.6; }
+.modulos .op-identidad { font-size: 12px; }
+.modulos :is(.res-desc, .res-nota, .op-falta) { color: var(--suave); font-size: 13px; line-height: 1.6; }
+.modulos :is(.op-pie, .res-pie) { gap: 10px; margin-top: 14px; padding-top: 14px; }
+.modulos .monto { color: var(--titulo); font-size: 22px; font-weight: 600; }
+.modulos .monto small { color: var(--suave); font-size: 11px; }
+.modulos .paginacion { gap: 12px; margin-top: 24px; }
+
+/* Formularios: etiquetas claras, aire entre secciones y controles uniformes. */
+.modulos .form { gap: 24px; }
+.modulos .form > .panel-cab { margin-bottom: 0; }
+.modulos .campo { min-width: 0; gap: 8px; }
+.modulos .campo > span:first-child, .modulos .campo legend { font-size: 13px; font-weight: 700; }
+/* :where evita que los atributos de input anulen el espacio reservado a la flecha del select. */
+.modulos :is(.campo, .decision, .form-en-linea) :is(input:where(:not([type=checkbox], [type=radio], [type=range], [type=hidden], [type=file])), select, textarea), .modulos .control {
+  min-width: 0; max-width: 100%; min-height: 44px; padding: 11px 14px; border: 1px solid var(--control-borde); border-radius: 10px; background-color: #fff; color: var(--tinta); font-size: 14px; line-height: 1.5;
+}
+.modulos :is(.campo, .decision, .form-en-linea) select, .modulos select.control { padding-right: 38px; }
+.modulos .campo textarea { min-height: 112px; }
+.modulos .campo :is(input, select, textarea):focus { border-color: var(--marca); box-shadow: 0 0 0 3px rgb(0 103 216 / .1); }
+.modulos .campo :is(input, select, textarea):disabled { background-color: #f4f6f9; color: #718093; }
+.modulos .campo :is(input, textarea):is(:user-invalid, [aria-invalid=true]) { border-color: var(--rojo); box-shadow: 0 0 0 2px rgb(196 43 47 / .1); }
+.modulos .campo small, .modulos .ayuda { font-size: 12px; line-height: 1.6; }
+.modulos .campos2 { gap: 20px; }
+.modulos .seccion-form { gap: 20px; padding-bottom: 28px; }
+.modulos .seccion-form:last-of-type { padding-bottom: 0; }
+.modulos .seccion-form > p { font-size: 13px; }
+.modulos .check { gap: 12px; font-size: 13px; line-height: 1.6; }
+.modulos .check:has([role=switch]) { align-items: center; padding: 14px 16px; border: 1px solid var(--linea); border-radius: 12px; background: #f8fbff; }
+.modulos .editor-chips { border-color: var(--control-borde); border-radius: 12px; }
+.modulos .campo .editor-chips input { min-width: 120px; min-height: 36px; padding: 6px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.modulos .campo .editor-chips input:focus { box-shadow: none; }
+.modulos .editor-chips:is(.rubros, .capacidades) .chip { background: var(--marca-suave); color: var(--marca-tinta); }
+.modulos .opciones span { border-radius: 999px; font-size: 12px; }
+.modulos .barra-guardar { gap: 16px; padding: 14px 16px; border: 1px solid var(--linea); border-radius: 16px; background: #f5faff; box-shadow: var(--modulo-sombra); }
+.modulos .barra-guardar .suave { font-size: 12px; }
+.modulos .codigo { border: 1px solid var(--linea); border-radius: 12px; background: #f5f8fc; color: #244d78; font-size: 12px; overflow-wrap: anywhere; }
+.modulos .lista-def { gap: 12px 16px; font-size: 13px; }
+.modulos .lista-def dd { min-width: 0; overflow-wrap: anywhere; }
+.modulos .seccion-icono { display: inline-grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 12px; background: var(--marca-suave); color: var(--marca); }
+.modulos .titulo-seccion { display: flex; align-items: center; gap: 12px; }
+.modulos .grilla-ajustes { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); }
+.modulos .ayuda-cuenta { border-top: 3px solid #ed862f; }
+.modulos .ayuda-cuenta .btn { margin-top: 4px; }
+.modulos .tabla-keys { margin-top: 20px; }
+.modulos .tabla-keys table { min-width: 340px; }
+.modulos .herramientas-claude h3, .modulos .actividad-claude h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 0; color: var(--tinta); font-size: 14px; font-weight: 700; }
+.modulos .herramientas-claude .lista-plana { margin-top: 6px; font-size: 13.5px; }
+.modulos .herramientas-claude > p.suave { margin-top: 6px; font-size: 13.5px; line-height: 1.6; }
+.modulos .herramientas-claude .nota-claude { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #f4f0ff; color: #4a2a9c; font-size: 13px; }
+.modulos .actividad-claude { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; }
+.modulos .actividad-claude h3 { margin-top: 14px; }
+.modulos .actividad-claude .actividad-lista a { color: var(--tinta); }
+.modulos .actividad-claude .actividad-lista li.deshecha > a { color: var(--texto-secundario); text-decoration: line-through; }
+.modulos .actividad-claude .actividad-lista li > span:first-child:not(.actividad-quien) { display: flex; align-items: center; gap: 8px; }
+
+/* Banners originales: misma identidad, proporciones y botones del sistema. */
+.modulos .hero-marca { min-height: 320px; margin: 0 0 24px; padding: 32px 45% 32px 32px; border-radius: 20px; }
+.modulos .hero-marca h1 { color: #fff; font-size: clamp(28px, 2.7vw, 38px); font-weight: 300; }
+.modulos .hero-marca .eyebrow { color: #e0efff; }
+.modulos .hero-marca p { color: #e0efff; font-size: 14px; }
+.modulos .hero-marca .acciones { flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.modulos .hero-marca .btn { color: #fff; }
+.modulos .hero-marca + .kpis { margin-top: 0; padding: 0; }
+.modulos .hero-marca + .kpis .kpi { box-shadow: var(--modulo-sombra); }
+.modulos .hero-marca + .kpis .kpi:first-child { background: linear-gradient(120deg, var(--marino), var(--marca-activo)); }
+.modulos .hero-busqueda:not(.con-consulta) { padding: 32px 24px; border-radius: 20px; }
+.modulos .hero-busqueda h1 { color: #fff; font-size: clamp(28px, 2.7vw, 38px); font-weight: 300; }
+.modulos .hero-sub { max-width: 710px; font-size: 14px; line-height: 1.6; }
+.modulos .hero-campo { min-height: 56px; }
+.modulos .hero-campo .buscador input { min-height: 48px; font-size: 16px; }
+.modulos .hero-campo .btn { min-height: 46px; }
+.modulos .alcance a { min-height: 44px; padding-inline: 18px; font-size: 12px; }
+.modulos .pastilla { min-height: 40px; border-radius: 999px; }
+.modulos .hero-busqueda.con-consulta { padding: 20px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: var(--modulo-sombra); }
+
+/* Fichas: identidad y cifras en el mismo lenguaje; los gráficos siguen siendo datos reales. */
+.modulos .ficha-cab { gap: 24px; padding: 24px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: var(--modulo-sombra); }
+.modulos .ficha-cab h1 { color: var(--titulo); font-size: clamp(25px, 2.4vw, 32px); font-weight: 600; line-height: 1.35; }
+.modulos .ficha-acciones { gap: 12px; padding-top: 20px; }
+.modulos .dato { padding: 14px; border: 1px solid #e8eef4; border-radius: 12px; background: #f5faff; }
+.modulos .dato small { color: var(--suave); font-size: 11px; }
+.modulos .dato strong { color: var(--titulo); font-size: 14px; }
+.modulos .comprador-grilla .panel { margin-bottom: 0; }
+.modulos .comprador-cab .ficha-acciones { padding-top: 0; }
+.modulos .comprador-cab .btn { border-radius: 999px; }
+.modulos .comprador-emblema, .modulos .entidad-emblema { border-color: #e3eaf2; border-radius: 16px; background: #f5faff; }
+.modulos .comprador-titulo-icono > span { border-radius: 12px; background: var(--marca-suave); }
+.modulos .comprador-leyenda span::before, .modulos .grafico-barra > span { background: var(--marca); }
+.modulos .comprador-leyenda span + span::before { background: var(--secundario-tinta); }
+.modulos .gasto-barra { fill: var(--marca); }
+.modulos .gasto-linea { stroke: var(--secundario-tinta); }
+.modulos .gasto-punto { fill: var(--secundario-tinta); }
+.modulos .comprador-ranking .barra-rel-pista > span { background: linear-gradient(90deg, var(--marca), var(--secundario-tinta)); }
+.modulos .consejo-probidad { border-color: #e8eef4; border-left: 3px solid var(--acento); background: #fff; }
+.modulos .consejo-probidad h2 .ico { color: var(--acento-texto); }
+.modulos .competidor-cab { grid-template-columns: 86px minmax(0, 1fr) 220px; }
+.modulos .entidad-emblema { width: 86px; height: 90px; }
+.modulos .competidor-cab h2 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.3; }
+.modulos .competidor-informacion { padding: 16px; border-radius: 12px; background: #f5faff; }
+.modulos .competidor-orden select { min-height: 40px; border-color: var(--control-borde); border-radius: 10px; font-size: 12px; }
+.modulos .vista-cuentas .resultados { margin-top: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.modulos .agenda-vacia > .ico { border-radius: 16px; background: var(--marca-suave); color: var(--marca); }
+.modulos .jugada { padding: 18px; border-radius: 12px; background: #f8fbff; }
+
+@media (min-width: 701px) and (max-width: 1250px) {
+  .modulos .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1120px) {
+  .modulos .grilla2 { grid-template-columns: minmax(0, 1fr); }
+  .modulos .pegajoso { position: static; }
+  .modulos .cabecera { align-items: flex-start; }
+  .modulos .competidor-cab { grid-template-columns: 76px minmax(0, 1fr); }
+  .modulos .entidad-emblema { width: 76px; height: 82px; }
+  .modulos .competidor-lateral { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--linea); }
+  .modulos .competidor-informacion { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .modulos .hero-marca { padding-right: 32px; background-image: var(--degradado-banda); }
+  .modulos .comprador-cab { grid-template-columns: minmax(0, 1fr); }
+  .modulos .comprador-cab .ficha-acciones { max-width: none; align-items: stretch; }
+  .modulos .comprador-cab .agregar-cuenta { flex-direction: row; flex-wrap: wrap; }
+  .modulos .comprador-cab .agregar-cuenta > :is(select, button) { width: auto; flex: 1 1 220px; }
+}
+@media (max-width: 700px) {
+  main.modulos { padding: 24px 16px 32px; }
+  .modulos .cabecera { flex-direction: column; gap: 16px; margin-bottom: 24px; }
+  .modulos .cabecera > div:first-child { flex-basis: auto; }
+  .modulos .cabecera .acciones { width: 100%; }
+  .modulos .cabecera .acciones .btn { width: 100%; flex: 1 1 100%; }
+  .modulos .panel { padding: 20px 16px; }
+  .modulos .grilla2 { gap: 20px; }
+  .modulos .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .modulos .kpi { min-height: 172px; padding: 16px; }
+  .modulos .kpi-ico { position: static; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 9px; }
+  .modulos .kpi-txt small { min-height: 0; margin-right: 0; font-size: 12px; }
+  .modulos .kpi-txt strong { font-size: 28px; }
+  .modulos .kpi-txt > span { font-size: 11px; }
+  .modulos .campos2 { grid-template-columns: minmax(0, 1fr); }
+  .modulos .herramientas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .modulos .herramientas .buscador { flex-basis: 100%; }
+  .modulos .herramientas > :is(select, .btn) { flex: 1 1 100%; width: 100%; }
+  .modulos .lista-filtros { padding: 14px; }
+  .modulos .pestanas { width: 100%; }
+  .modulos .pestanas a { padding-inline: 14px; }
+  .modulos .btn { white-space: normal; }
+  .modulos .btn.chico { min-height: 44px; }
+  .modulos :is(.campo, .buscador) :is(input, select, textarea) { font-size: 16px; }
+  .modulos .barra-guardar { flex-wrap: wrap; }
+  .modulos .barra-guardar .btn { flex: 1 1 100%; }
+  .modulos :is(.op, .res) { padding: 18px 16px 14px; }
+  .modulos :is(.op, .res) h3 { font-size: 16px; }
+  .modulos .decision select { min-height: 44px; }
+  .modulos .ficha-cab { padding: 20px 16px; gap: 18px; }
+  .modulos .ficha-acciones > :is(a, form) { flex: 1 1 100%; }
+  .modulos .ficha-acciones .btn { width: 100%; }
+  .modulos .comprador-identidad { gap: 14px; }
+  .modulos .comprador-emblema { width: 56px; height: 66px; border-radius: 12px; }
+  .modulos .comprador-cab h1 { font-size: 24px; }
+  .modulos .competidor-cab { grid-template-columns: 60px minmax(0, 1fr); }
+  .modulos .entidad-emblema { width: 60px; height: 70px; }
+  .modulos .competidor-cab h2 { font-size: 23px; }
+  .modulos .competidor-informacion { grid-template-columns: minmax(0, 1fr); }
+  .modulos .competidor-participaciones-cab { flex-direction: column; align-items: stretch; }
+  .modulos .hero-marca { min-height: 0; margin-inline: 0; padding: 24px 20px; }
+  .modulos .hero-marca + .kpis { padding: 0; }
+  .modulos .hero-busqueda:not(.con-consulta) { padding: 24px 16px; }
+  .modulos .hero-busqueda.con-consulta { padding: 16px; }
+  .modulos .hero-busqueda .sugerencias-fila, .modulos .hero-busqueda .filtros-barra { margin-right: 0; padding-right: 0; }
+  .modulos .alcance a { gap: 6px; padding-inline: 8px; font-size: 11px; }
+}
+@media (max-width: 380px) {
+  main.modulos { padding-inline: 12px; }
+  .modulos .kpi { padding: 12px; }
+  .modulos .kpi-txt strong { font-size: 24px; }
+}
+
+/* Mercado: pestañas de Tu mercado y concentración del rubro arriba de Competidores. */
+.modulos .pestanas-mercado { margin-bottom: 16px; }
+.modulos .pestanas-mercado a { gap: 8px; }
+.competidores-cuota { display: grid; gap: 12px; margin-bottom: 16px; }
+.competidores-cuota-cab p { margin: 6px 0 0; color: var(--suave); font-size: 14px; line-height: 1.55; }
+.competidores-cuota-cab p strong { color: var(--titulo); }
+.competidores-cuota .panorama-concentracion { margin: 0; }
+.competidores-cuota-tu { display: flex; align-items: center; gap: 8px; margin: 0; color: #0e7a4a; font-size: 13px; }
+.competidores-cuota-tu strong { color: inherit; }
+
+/* Configuración: pestañas de la empresa y, separada, Mi cuenta. */
+.modulos .pestanas-config { align-items: center; margin-bottom: 20px; }
+.modulos .pestanas-config a { gap: 8px; }
+.pestanas-separador { flex: 0 0 1px; align-self: stretch; margin: 8px 4px; background: #dbe4ee; }
+
+/* Cabecera de Oportunidades con foto (item 24). El selector lleva "body" para ganar a los ajustes previos de .hero-marca.
+   Angosta: foto arriba y texto abajo sobre azul (nunca texto sobre caras). Ancha (contenedor ≥ 860px): texto a la izquierda
+   y foto a la derecha, fundida con el azul. */
+body .hero-marca.hero-foto { container-type: inline-size; display: block; min-height: 0; margin: 0 0 24px; padding: 0; overflow: hidden; isolation: isolate;
+  border-radius: 20px; background: var(--degradado-banda); }
+body .hero-marca.hero-foto::before { content: none; }
+.hero-foto-img { display: block; }
+.hero-foto-img img { display: block; width: 100%; height: auto; aspect-ratio: 1640 / 624; object-fit: cover; object-position: 75% 40%; }
+.hero-foto-texto { position: relative; padding: 22px 24px 26px; }
+.hero-foto-sello { display: inline-flex; margin-bottom: 14px; padding: 8px 12px; border-radius: 10px; background: #fff; }
+.hero-foto-sello img { display: block; width: auto; height: 34px; }
+body .hero-marca.hero-foto h1 { color: #fff; }
+body .hero-marca.hero-foto :is(.eyebrow, p) { color: #fff; }
+body .hero-marca.hero-foto p { max-width: 520px; }
+/* Sobre el azul CChC el botón principal en azul se perdía: va en blanco con texto azul (#0055b3 sobre blanco: 7,1:1). */
+body .hero-marca.hero-foto .btn.primario { border-color: #fff; background: #fff; color: var(--marca-tinta); }
+body .hero-marca.hero-foto .btn.primario:hover { background: var(--marca-suave); }
+body .hero-marca.hero-foto :focus-visible { outline-color: #fff; }
+@container (min-width: 860px) {
+  .hero-foto-texto { width: 50%; min-height: 340px; padding: 32px 0 32px 36px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .hero-foto-img { position: absolute; inset: 0 0 0 50%; z-index: -1; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%); mask-image: linear-gradient(90deg, transparent 0, #000 26%); }
+  .hero-foto-img img { height: 100%; aspect-ratio: auto; object-position: 100% 35%; }
+}
+@media (max-width: 700px) {
+  body .hero-marca.hero-foto { margin-inline: 0; padding: 0; }
+  .hero-foto-img img { aspect-ratio: 16 / 9; object-position: 50% 30%; } /* la versión móvil ya viene recortada a 16:9 */
+  .hero-foto-texto { padding: 18px 18px 22px; }
+  .hero-foto-sello img { height: 28px; }
+  body .hero-marca.hero-foto .acciones { flex-direction: column; align-items: stretch; }
+  body .hero-marca.hero-foto .acciones .btn { width: 100%; white-space: normal; }
+}

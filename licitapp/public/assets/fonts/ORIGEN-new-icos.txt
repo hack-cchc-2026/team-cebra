@@ -1,0 +1,6 @@
+Fuente: new-icos / StreamlineTotallum (IcoMoon).
+Identificada en el HTML y style.css proporcionados por el usuario como referencia visual.
+Archivo original: https://cdn.icomoon.io/304141/StreamlineTotallum/new-icos.woff2?y9njca
+Hoja de estilos original: https://cdn.icomoon.io/304141/StreamlineTotallum/style.css?y9njca
+Se conserva el archivo original sin modificaciones y su autoría; esta nota no concede derechos adicionales.
+Los alias usados por el SaaS están documentados en config/vistas.php.

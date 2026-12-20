@@ -1,0 +1,22 @@
+{
+  "name": "agente-wa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agente de WhatsApp para Licitapp: acotado al dominio de licitaciones de Mercado Público, con un set de herramientas tipo MCP (lectura + acciones con confirmación), permisos por rol y alertas proactivas (poller). Recibe mensajes del puente qr-worker, consulta/actúa vía la API v1 y responde. Aislado para poder extraerse como servicio propio.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test \"test/*.test.mjs\"",
+    "smoke": "bash smoke.sh",
+    "smoke:fase2": "node smoke-fase2.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}

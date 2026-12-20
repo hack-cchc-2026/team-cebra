@@ -1,0 +1,72 @@
+/* MAQUETA de la propuesta comercial (Fase 2, incremento 10): diseño simple y funcional para validar contenido, datos,
+   precios y condiciones. Sin KV: blanco y negro, una columna, jerarquía clara e impresión a PDF limpia.
+   Mismas clases que propuesta-vivo.css (el contenido es idéntico; solo cambia la presentación). */
+:root { --m-tinta: #111; --m-suave: #444; --m-borde: #bbb; --m-fondo: #fff; --m-marca: #f3f3f3; --m-alerta: #8a1c1c; }
+.pc-cuerpo { margin: 0; background: #e9e9e9; color: var(--m-tinta); font: 16px/1.6 Georgia, "Times New Roman", serif; -webkit-text-size-adjust: 100%; }
+.pc { max-width: 780px; margin: 0 auto; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--m-fondo); }
+.pc > * { min-width: 0; }
+.pc a { color: var(--m-tinta); }
+.pc-lamina { padding: 18px 14px; border-bottom: 1px solid var(--m-borde); overflow-wrap: anywhere; }
+.pc-lamina h2 { margin: 0 0 10px; font: 700 1.2rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.pc-lamina h2 span { margin-right: 8px; }
+.pc-lamina h3 { margin: 16px 0 6px; font: 700 1rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.pc-portada { border-bottom: 3px double var(--m-tinta); }
+.pc-portada h1 { margin: 6px 0; font-size: 1.55rem; line-height: 1.25; }
+.pc-logo { display: none; }
+.pc-sobretitulo { margin: 0; font: 600 .8rem/1.3 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--m-suave); }
+.pc-para, .pc-de { margin: 2px 0; }
+.pc-sellos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pc-sello { border: 1px solid var(--m-tinta); padding: 1px 8px; font: .78rem/1.5 system-ui, sans-serif; }
+.pc-sello.borrador { font-weight: 700; }
+.pc-aviso, .pc-validada { margin: 10px 0 0; padding: 8px 10px; background: var(--m-marca); font-size: .9rem; }
+.pc-titulo-propuesta { margin: 0 0 6px; font-weight: 700; font-size: 1.1rem; }
+.pc-evs, .pc-datos, .pc-lista, .pc-req { margin: 0; padding-left: 20px; }
+.pc-evs > li, .pc-datos > li, .pc-lista > li, .pc-req > li { margin: 6px 0; }
+.pc-ev p, .pc-datos p { margin: 2px 0; }
+.pc-ev blockquote { margin: 4px 0; padding-left: 10px; border-left: 2px solid var(--m-borde); color: var(--m-suave); font-size: .9rem; }
+.pc-calza, .pc-entidad, .pc-fuente, .pc-fuerza, .pc-origen, .pc-pie { color: var(--m-suave); font-size: .85rem; }
+.pc-fuente { display: block; }
+.pc-chip, .pc-demo-chip { border: 1px solid var(--m-borde); padding: 0 5px; font: .75rem/1.5 system-ui, sans-serif; }
+.pc-linea { padding-left: 20px; }
+.pc-linea li { margin: 4px 0; }
+.pc-anio { font-weight: 700; margin-right: 6px; }
+.pc-ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; margin: 0 0 10px; }
+.pc-ficha dt { font: 600 .78rem/1.3 system-ui, sans-serif; color: var(--m-suave); text-transform: uppercase; }
+.pc-ficha dd { margin: 0; font-weight: 700; }
+.pc-criterio { border-top: 1px solid var(--m-borde); padding: 10px 0; }
+.pc-criterio-cab { display: flex; justify-content: space-between; gap: 10px; }
+.pc-pond { font-weight: 700; }
+.pc-falta, .pc-faltante, .pc-faltante-bloque, .pc-faltantes li { color: var(--m-alerta); }
+.pc-totales { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--m-tinta); }
+.pc-total { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 6px 0; border-bottom: 1px solid var(--m-borde); }
+.pc-total small { grid-column: 1 / -1; color: var(--m-suave); font-size: .78rem; }
+.pc-cifra { font-weight: 700; text-align: right; }
+.pc-tabla-scroll { overflow-x: auto; }
+.pc-tabla { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.pc-tabla th, .pc-tabla td { border: 1px solid var(--m-borde); padding: 4px 6px; text-align: left; vertical-align: top; }
+.pc-cierre-frase { font-weight: 700; }
+.pc-barra { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; max-width: 780px; margin: 0 auto;
+  padding: 8px 12px; background: #222; color: #fff; font: .85rem/1.4 system-ui, sans-serif; }
+.pc-barra button { font: inherit; padding: 4px 10px; border: 1px solid #fff; background: none; color: #fff; border-radius: 4px; cursor: pointer; }
+/* Formulario de validación */
+.pv-validar { max-width: 780px; margin: 0 auto 32px; padding: 18px 14px; background: #fff; border-top: 3px double var(--m-tinta); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.pv-validar h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.pv-validar p { margin: 6px 0; }
+.pv-validar label { display: block; margin: 10px 0 4px; font-weight: 600; }
+.pv-validar input[type=text], .pv-validar input[type=email], .pv-validar textarea { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; border: 1px solid #666; border-radius: 4px; }
+.pv-validar textarea { min-height: 110px; }
+.pv-validar fieldset { border: 1px solid var(--m-borde); margin: 10px 0; padding: 8px 10px; }
+.pv-validar .pv-opcion { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
+.pv-validar button { margin-top: 12px; padding: 10px 16px; font: 600 1rem/1 system-ui, sans-serif; background: #111; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.pv-validar .pv-ok { padding: 10px; background: #e6f4ea; }
+.pv-validar .pv-error { padding: 10px; background: #fbe0e0; color: #6b1010; }
+.pc-estado-enlace { max-width: 520px; margin: 40px auto; padding: 24px; background: #fff; text-align: center; font-family: system-ui, sans-serif; }
+.pc-estado-enlace img { display: none; }
+@media (min-width: 720px) { .pc { padding: 28px 40px; } .pc-lamina { padding: 22px 0; } }
+@media print {
+  .pc-cuerpo { background: #fff; }
+  .pc-barra, .pv-validar { display: none; }
+  .pc { max-width: none; padding: 0; }
+  .pc-lamina { break-inside: avoid-page; }
+  .pc details > summary { list-style: none; }
+}

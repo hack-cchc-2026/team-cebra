@@ -1,0 +1,115 @@
+/* Barra superior compartida: marca, búsqueda y acciones con espacios propios.
+   La altura también mueve el inicio del menú y del contenido mediante --suite-alto. */
+:root { --suite-alto: 72px; }
+.barra {
+  grid-template-columns: max-content minmax(0, 680px) minmax(max-content, 1fr);
+  grid-template-areas: "izq centro der";
+  column-gap: 32px;
+  padding: 0 24px 0 16px;
+  background: var(--marino);
+  border-bottom: 1px solid rgb(255 255 255 / .1);
+}
+.barra-izq { gap: 12px; padding-left: 0; }
+.barra .marca { flex: 0 0 auto; padding: 0; border-radius: 8px; }
+.barra .marca-logo { width: 240px; height: 56px; }
+.barra .btn-icono { width: 44px; height: 44px; border-radius: 12px; }
+.barra .abrir-nav { flex: 0 0 44px; }
+.barra .btn-icono:hover { background: rgb(255 255 255 / .12); }
+.barra :is(.btn-icono, .marca, .menu-usuario > summary):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.barra-der { gap: 12px; padding-left: 16px; border-left: 1px solid rgb(255 255 255 / .18); }
+.barra .menu-usuario > summary { width: 44px; height: 44px; }
+.barra .menu-usuario > summary .avatar { width: 34px; height: 34px; font-size: 12px; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .85); }
+.barra .menu-usuario > summary:hover, .barra .menu-usuario[open] > summary { background: rgb(255 255 255 / .12); }
+.barra .menu-usuario .menu {
+  top: calc(100% + 12px); right: 0;
+  width: min(352px, calc(100vw - 32px));
+  max-height: calc(100dvh - var(--suite-alto) - 24px);
+  /* panel.css centra los hijos (justify-items) y Chrome ya lo aplica también en bloques: se anula para que cada sección ocupe todo el ancho. */
+  display: block; justify-items: stretch; padding: 0; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid #e3eaf2; border-radius: 16px;
+  background: #fff; color: #2a333d; text-align: left;
+  box-shadow: 0 20px 48px rgb(0 27 76 / .16), 0 2px 8px rgb(0 27 76 / .06);
+  scrollbar-width: thin; transform-origin: top right;
+}
+/* Cabecera tonal con identidad, organización y la acción principal; luego accesos y salida. */
+.menu-usuario .menu-cabecera { display: grid; gap: 12px; padding: 16px; border-bottom: 1px solid #edf2f8; background: linear-gradient(180deg, #f3f9ff 0%, #fff 100%); }
+.menu-usuario .menu-identidad { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.barra .menu-usuario .menu-avatar { width: 48px; height: 48px; font-size: 17px; font-weight: 700; color: #fff; background: var(--marca); box-shadow: 0 0 0 3px #fff, 0 0 0 4px #d7eaff; }
+.menu-usuario .menu-datos { flex: 1; min-width: 0; }
+.menu-usuario .menu-nombre { margin: 0; color: var(--titulo); font-size: 16px; line-height: 1.35; font-weight: 750; overflow-wrap: anywhere; }
+.menu-usuario .menu-correo { margin: 2px 0 0; overflow: hidden; color: #52677b; font-size: 13px; line-height: 1.45; white-space: nowrap; text-overflow: ellipsis; }
+.menu-usuario .menu-organizacion { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid #e3eaf2; border-radius: 10px; background: #fff; }
+.menu-usuario .menu-organizacion > .ico { flex: 0 0 auto; color: #63778e; }
+.menu-usuario .menu-empresa { flex: 1; min-width: 0; overflow: hidden; color: #334967; font-size: 13px; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
+.menu-usuario .menu-rol { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; color: #52677b; background: #eef2f7; font-size: 11px; line-height: 1.6; font-weight: 700; }
+.menu-usuario .menu-rol.es-admin { color: #a94b08; background: #fff2e6; }
+.menu-usuario .menu-boton { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 16px; border: 1px solid var(--borde-marca); border-radius: 999px; color: var(--marca-tinta); background: #fff; font-size: 14px; font-weight: 700; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.menu-usuario .menu-boton:hover { border-color: var(--marca); background: var(--marca-suave); color: var(--titulo); }
+.barra .menu-usuario .menu-boton:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+.menu-usuario .menu-acciones { display: grid; gap: 2px; padding: 8px; }
+.menu-usuario .menu-titulo { margin: 4px 12px 4px; color: #5b6d80; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.menu-usuario .menu-enlace { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 10px; color: #334967; background: transparent; font: inherit; font-size: 14px; line-height: 1.5; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; }
+.menu-usuario .menu-enlace > span:not(.ico) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.menu-usuario .menu-enlace > .ico { flex: 0 0 auto; color: #63778e; }
+.menu-usuario .menu-enlace > .ico:last-child { color: #a3b1c2; opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
+.menu-usuario .menu-enlace:hover { background: var(--marca-suave); color: var(--titulo); }
+.menu-usuario .menu-enlace:hover > .ico { color: var(--marca); }
+.menu-usuario .menu-enlace:is(:hover, :focus-visible) > .ico:last-child { opacity: 1; transform: none; }
+.menu-usuario .menu-enlace[aria-current=page] { background: var(--marca-suave); color: var(--marca-tinta); }
+.menu-usuario .menu-enlace[aria-current=page] > .ico { color: var(--marca); }
+.barra .menu-usuario .menu-enlace:focus-visible { outline: 2px solid var(--marca); outline-offset: -2px; }
+.menu-usuario .menu-salida { margin: 0; padding: 8px; border-top: 1px solid #edf2f8; }
+.menu-usuario .menu-salida .menu-enlace { color: #52677b; }
+.menu-usuario .menu-salida .menu-enlace:hover { background: #fff2e6; color: #a94b08; }
+.menu-usuario .menu-salida .menu-enlace:hover .ico { color: inherit; }
+
+/* Campo cómodo y sugerencias separadas, sin cambiar atajos ni envío. */
+.barra .busca-global { display: flex; height: 46px; padding: 0 6px; border: 1px solid #fff; border-radius: 999px; background: var(--marca-activo); }
+.barra .busca-global:hover { border-color: #fff; background: var(--marino-profundo); }
+.barra .busca-global:focus-within { border-color: #fff; background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / .14); }
+.barra .busca-global.abierta { border-radius: 999px; }
+.barra .busca-global-enviar { flex: 0 0 36px; width: 36px; height: 36px; margin: 0 4px 0 0; border-radius: 50%; }
+.barra .busca-global-enviar .ico { font-size: 20px !important; }
+.barra .busca-global input { padding: 0 40px 0 4px; font-size: 15px; line-height: 1.5; }
+.barra .busca-global input::placeholder { color: #fff; }
+.barra .busca-global:focus-within input::placeholder { color: #5b6d80; }
+.barra .busca-global kbd { right: 14px; min-width: 24px; padding: 1px 6px; border-color: #fff; border-radius: 7px; color: #fff; text-align: center; }
+.barra .busca-global:focus-within kbd { color: var(--texto-secundario); border-color: var(--control-borde); }
+.barra .busca-global-lista { top: calc(100% + 10px); max-height: min(420px, calc(100dvh - var(--suite-alto) - 24px)); padding: 8px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e3eaf2; border-radius: 16px; box-shadow: 0 12px 32px rgb(0 27 76 / .18); scrollbar-width: thin; }
+.barra .busca-global-lista .titulo-lista { padding: 10px 12px 6px; color: #52677b; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.barra .busca-opcion { gap: 12px; min-height: 44px; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+.barra .busca-opcion .ico { color: #63778e; }
+.barra .busca-opcion small { color: #5b6d80; font-size: 11px; }
+.barra .busca-opcion[aria-selected=true], .barra .busca-opcion:hover { background: var(--marca-suave); color: var(--titulo); }
+.barra .busca-global-borrar { min-height: 36px; margin: 6px 4px 0 auto; padding: 8px 12px; border-radius: 999px; font-size: 11px; text-transform: none; letter-spacing: 0; }
+
+/* En páginas con buscador principal, la marca y las acciones mantienen sus márgenes. */
+.barra:not(:has(.busca-global)) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "izq der"; }
+@media (max-width: 1100px) and (min-width: 1025px) {
+  .barra { column-gap: 24px; padding-right: 20px; }
+  .barra .marca-logo { width: 208px; }
+  .barra .busca-global input { font-size: 14px; }
+}
+@media (max-width: 1024px) {
+  :root { --suite-alto: 64px; }
+  .barra { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "izq der"; column-gap: 20px; padding-inline: 16px; }
+  .barra .busca-global { display: none; }
+  .barra .busca-global-movil { display: inline-flex; }
+  .barra .marca-logo { width: 220px; }
+  .barra-der { gap: 8px; padding-left: 12px; }
+}
+@media (max-width: 600px) {
+  .barra { gap: 12px; padding-inline: 8px; }
+  .barra-izq { gap: 8px; }
+  .barra .marca-logo { width: clamp(104px, calc(100vw - 212px), 188px); height: 46px; }
+  .barra-der { gap: 0; padding-left: 0; border-left: 0; }
+  .barra .menu-usuario .menu { right: 4px; width: min(344px, calc(100vw - 24px)); top: calc(100% + 10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barra .menu-usuario .menu { animation: none; }
+  .menu-usuario :is(.menu-enlace, .menu-enlace > .ico, .menu-boton) { transition: none; }
+}
+@media (max-width: 360px) {
+  .barra { gap: 8px; padding-inline: 8px; }
+  .barra-der { gap: 0; }
+}

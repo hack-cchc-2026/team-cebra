@@ -1,0 +1,18 @@
+.logo-comprador { display: inline-grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+.logo-comprador [data-logo-respaldo] { display: grid; place-items: center; }
+.logo-comprador [hidden] { display: none !important; }
+.logo-comprador img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; padding: 7px; box-sizing: border-box; }
+.logo-comprador.logo-cargado { background: #fff; border: 1px solid #e1e6ef; }
+.logo-comprador-mini { width: 40px; height: 40px; border-radius: 10px; color: var(--marca-tinta); background: var(--marca-suave); font-weight: 700; }
+.logo-comprador-mini img { padding: 4px; }
+.comprador-fila-identidad { display: flex; align-items: center; gap: 12px; }
+.comprador-fila-identidad > div { min-width: 0; }
+.creditos-logos { margin-top: 12px; max-width: 100%; text-align: left; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.creditos-logos summary { cursor: pointer; width: fit-content; }
+.creditos-logos ul { padding-left: 18px; margin-top: 8px; }
+.creditos-logos li + li { margin-top: 8px; }
+@media (max-width: 600px) {
+  .comprador-fila-identidad { gap: 8px; }
+  .logo-comprador-mini { width: 32px; height: 32px; border-radius: 8px; }
+  .logo-comprador img { padding: 4px; }
+}

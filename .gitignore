@@ -1,0 +1,48 @@
+# ---- Secretos: nunca se suben ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+
+# ---- Datos y archivos generados por la app ----
+licitapp/storage/*
+!licitapp/storage/fuentes/
+!licitapp/storage/licitapp/storage/fuentes/*
+licitapp/storage/logs/*
+!licitapp/storage/fuentes/.gitkeep
+!licitapp/storage/logs/.gitkeep
+
+# ---- Sesiones de WhatsApp (Baileys / qr-worker) ----
+auth_info*/
+baileys*/
+sessions/
+*.session.json
+wa-sessions/
+
+# ---- Volcados y respaldos ----
+*.sql.gz
+*.dump
+dump*.sql
+backup*/
+backups*/
+respaldo*/
+respaldos/
+
+# ---- Dependencias y compilados (se reinstalan) ----
+node_modules/
+vendor/
+dist/
+coverage/
+
+# ---- Logs y sistema ----
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

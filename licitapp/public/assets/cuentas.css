@@ -1,0 +1,142 @@
+/* Cuentas objetivo como pipeline de cuentas. La estructura (cabecera, resumen, filtros, tablero y tabla) viene de
+   pipeline.css; aquí van las etapas de relación, la tarjeta de cuenta y las columnas de la lista. */
+
+/* Etapas de relación: de frío a cliente. También colorean la etiqueta de etapa en el plan de la cuenta. */
+.vista-cuentas [data-etapa=identificada], .pill.etapa-cuenta[data-etapa-cuenta=identificada] { --e: #64748b; --e-f: #eef1f5; }
+.vista-cuentas [data-etapa=contacto], .pill.etapa-cuenta[data-etapa-cuenta=contacto] { --e: #0aa3c2; --e-f: #e0f5fb; }
+.vista-cuentas [data-etapa=relacion], .pill.etapa-cuenta[data-etapa-cuenta=relacion] { --e: var(--marca); --e-f: var(--marca-suave); }
+.vista-cuentas [data-etapa=cliente], .pill.etapa-cuenta[data-etapa-cuenta=cliente] { --e: #12a150; --e-f: #e2f6ec; }
+.pill.etapa-cuenta { background: var(--e-f); color: var(--e); font-weight: 600; }
+.pill.etapa-cuenta::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.vista-cuentas .pestanas { margin-bottom: 16px; }
+
+/* Tablero: cuatro etapas. */
+.vista-cuentas .tablero { grid-template-columns: repeat(4, minmax(256px, 1fr)); }
+@media (min-width: 1680px) {
+  .vista-cuentas .tablero { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.vista-cuentas .carril-cab .carril-ayuda { margin-top: 6px; }
+
+/* Tarjeta de cuenta: nivel y responsable, organismo con su emblema, señales y la próxima jugada. */
+.tarjeta-cuenta { cursor: grab; }
+.tarjeta-cuenta .tarjeta-cab .pill { min-height: 22px; font-size: 11px; }
+.cuenta-tarjeta-identidad { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.cuenta-tarjeta-identidad > div { min-width: 0; }
+.tarjeta-cuenta .tarjeta-titulo { margin: 0; -webkit-line-clamp: 3; }
+.tarjeta-cuenta .tarjeta-titulo a { color: inherit; text-decoration: none; }
+.tarjeta-cuenta .tarjeta-titulo a:hover { color: var(--marca-tinta); text-decoration: underline; }
+.tarjeta-cuenta .tarjeta-org { margin-top: 2px; }
+/* Potencial: lo que la cuenta adjudica al año en tu rubro; la columna lo suma arriba. */
+.tarjeta-potencial { margin: 0; color: var(--suave); font-size: 12px; }
+.tarjeta-potencial strong { color: var(--titulo); font-size: 14px; font-variant-numeric: tabular-nums; }
+.vista-cuentas .carril-cab .carril-total { margin-top: 6px; }
+.vista-cuentas .carril-total span { color: var(--suave); font-size: 12px; }
+.pipeline-metricas strong small { color: var(--suave); font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.tarjeta-cuenta .senales { display: flex; flex-wrap: wrap; gap: 6px; }
+.tarjeta-cuenta .senales .pill { min-height: 22px; padding: 1px 8px; font-size: 11px; }
+.tarjeta-jugada { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #f5f7fa; font-size: 12px; line-height: 1.45; }
+.tarjeta-jugada > .ico { flex: 0 0 auto; margin-top: 1px; color: #7c8da6; }
+.tarjeta-jugada > div { min-width: 0; }
+.proxima-titulo { display: -webkit-box; overflow: hidden; color: var(--tinta); font-weight: 600; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.proxima-cuando { display: block; margin-top: 2px; color: var(--suave); font-size: 11px; }
+.proxima-cuando.atrasada { color: #b42332; font-weight: 700; }
+.jugada-sin-fecha { display: inline-flex; align-items: center; gap: 6px; color: var(--tenue); }
+.tarjeta-jugada .jugada-sin-fecha .ico { display: none; }
+.tarjeta-cuenta { min-width: 0; }
+/* Pie: pendientes y días a la izquierda; menú y → a la derecha. Si no cabe, baja a otra línea en vez de desbordar. */
+.tarjeta-cuenta .tarjeta-pie { flex-wrap: wrap; row-gap: 6px; justify-content: space-between; }
+.tarjeta-cuenta .tarjeta-pie .mover-menu { margin-left: auto; }
+.tarjeta-cuenta .tarjeta-pie .mini-dato { color: var(--suave); }
+.tarjeta-cuenta .tarjeta-avanzar[hidden] { display: none; }
+
+/* Menú "Mover a…" (⋮): las otras etapas, con su color. Es fijo y cuentas.js lo ubica junto al botón: las columnas
+   tienen scroll propio y un menú absoluto quedaría recortado. */
+.mover-menu { position: relative; }
+.mover-menu > summary { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #dbe4ee; border-radius: 50%; color: var(--suave); list-style: none; cursor: pointer; }
+.mover-menu > summary::-webkit-details-marker { display: none; }
+.mover-menu > summary:hover, .mover-menu[open] > summary { border-color: var(--borde-marca); background: var(--marca-suave); color: var(--titulo); }
+.mover-opciones { position: fixed; z-index: 30; display: grid; gap: 2px; min-width: 180px; padding: 6px; border: 1px solid #e3eaf2; border-radius: 12px; background: #fff; box-shadow: 0 12px 28px rgb(0 27 76 / .16); }
+.mover-opciones p { margin: 4px 8px 4px; color: var(--tenue); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.mover-opciones button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--tinta); font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+.mover-opciones button::before { content: ''; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--e); }
+.mover-opciones button:hover, .mover-opciones button:focus-visible { background: var(--e-f); }
+.mover-opciones button[hidden] { display: none; }
+
+/* Sugerencia "¿Ya es cliente?": evidencia de adjudicaciones y un clic para confirmar. */
+.sugerencia-cliente { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px; padding: 8px 10px; border-radius: 10px; background: #e2f6ec; color: #0d4d1f; font-size: 12px; line-height: 1.45; }
+.sugerencia-cliente[hidden] { display: none; }
+.sugerencia-cliente > .ico { flex: 0 0 auto; margin-top: 1px; color: #12a150; }
+.sugerencia-cliente > span { flex: 1 1 140px; min-width: 0; }
+.sugerencia-cliente .btn-enlace { color: #0d6b38; font-weight: 700; }
+.tabla-pipeline .sugerencia-cliente { margin-top: 8px; }
+@media (max-width: 700px) {
+  .mover-menu > summary { width: 44px; height: 44px; }
+  .mover-opciones button { min-height: 44px; }
+}
+
+/* Lista: ancho de columnas (la de la cuenta usa el resto). */
+.vista-cuentas .tabla-pipeline .col-etapa { width: 184px; }
+.vista-cuentas .tabla-pipeline .col-responsable { width: 168px; }
+.vista-cuentas .tabla-pipeline .col-jugada { width: 240px; }
+.vista-cuentas .tabla-pipeline .col-potencial { width: 128px; }
+.vista-cuentas .tabla-pipeline thead .col-potencial button { justify-content: flex-end; }
+.vista-cuentas .tabla-pipeline .col-potencial { text-align: right; }
+.vista-cuentas .col-potencial strong { display: block; color: var(--titulo); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vista-cuentas .col-potencial small { display: block; margin-top: 2px; color: var(--suave); font-size: 11px; white-space: nowrap; }
+.vista-cuentas .tabla-pipeline .cuenta-identidad { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.vista-cuentas .tabla-pipeline .cuenta-identidad > div { min-width: 0; }
+.vista-cuentas .fila-meta .pill { min-height: 20px; margin-right: 4px; padding: 0 7px; font-size: 10.5px; vertical-align: 1px; }
+.vista-cuentas .tabla-pipeline .senales { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.vista-cuentas .tabla-pipeline .senales .pill { min-height: 22px; padding: 1px 8px; font-size: 11px; }
+.vista-cuentas .col-jugada .proxima-titulo { font-size: 13px; }
+
+/* Debajo del pipeline: agenda del equipo y recordatorio de probidad. */
+.cuentas-apoyo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 18px; align-items: start; margin-top: 32px; }
+.cuentas-apoyo .panel { border-radius: 16px; }
+
+@media (max-width: 1180px) {
+  .vista-cuentas .tabla-pipeline .col-responsable { width: 76px; }
+  .vista-cuentas .tabla-pipeline .col-jugada { width: 200px; }
+}
+@media (max-width: 900px) {
+  .cuentas-apoyo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  /* Fila apilada: cuenta; etapa y potencial; responsable; próxima jugada. */
+  .vista-cuentas .fila-pipeline > .col-etapa { grid-column: 1; grid-row: 2; }
+  .vista-cuentas .fila-pipeline > .col-potencial { grid-column: 2; grid-row: 2; align-self: start; }
+  .vista-cuentas .fila-pipeline > .col-responsable { grid-column: 1 / -1; grid-row: 3; }
+  .vista-cuentas .fila-pipeline > .col-jugada { grid-column: 1 / -1; grid-row: 4; }
+}
+
+/* Línea de tiempo del plan: los cambios de etapa, con el punto verde de "avance". */
+.evento.etapa::before { border-color: #12a150; background: #e2f6ec; }
+.evento.etapa strong .pill { margin-left: 2px; vertical-align: 1px; }
+
+/* Expediente de cuenta: pestañas, registros, contactos, documentos y registro de cambios. */
+.pestanas-expediente { margin: 4px 0 16px; }
+.pestanas-expediente a { gap: 8px; }
+.evento.registro::before { border-color: #6b2cf5; background: #efe8ff; }
+.evento.documento::before { border-color: #00728f; background: #e0f5fb; }
+.evento.anulado { opacity: .7; }
+.evento .pill { vertical-align: 1px; }
+.registro-cuerpo { margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: #f6f9fd; color: #2a333d; font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.pill.registro-reunion, .pill.registro-llamada, .pill.registro-correo { background: #efe8ff; color: #5521c9; }
+.pill.registro-nota { background: #eef2f7; color: #52677b; }
+.pill.registro-debrief { background: #fff3d9; color: #8a4f00; }
+.actividad-lista { display: grid; gap: 0; margin: 10px 0 0; padding: 0; list-style: none; }
+.actividad-lista li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid #eef2f7; font-size: 13px; line-height: 1.45; }
+.actividad-lista li:first-child { border-top: 0; }
+.actividad-lista small { color: var(--suave); font-size: 11.5px; }
+.actividad-quien { color: var(--titulo); font-weight: 700; }
+.actividad-quien.es-claude { color: #5521c9; }
+.contactos-lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.contacto { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #e8eef4; border-radius: 12px; background: #fff; }
+.contacto .avatar { width: 38px; height: 38px; background: #e1ebf5; color: var(--titulo); font-weight: 700; }
+.contacto-datos { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.contacto-datos strong { color: var(--titulo); }
+.contacto-datos small { color: var(--suave); font-size: 12.5px; overflow-wrap: anywhere; }
+.pill.rol-contacto { background: var(--marca-suave); color: var(--marca-tinta); }
+.tabla-documentos td small { display: block; }
+.tabla-documentos tr.inactivo td { color: var(--suave); }

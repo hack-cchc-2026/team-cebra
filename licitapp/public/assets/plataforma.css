@@ -1,0 +1,115 @@
+/* Administración de la plataforma (solo superadministrador): el botón de entrada en la barra del panel y el espacio
+   aparte — barra más oscura con la etiqueta "Administración", menú propio con "Volver al panel" y el resumen. */
+
+/* Botón de entrada (panel) y de salida (administración): formato de botón de la marca, 40 px, borde de 2 px. */
+.barra .btn-plataforma { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 2px solid #fff; border-radius: 999px; color: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color .15s, border-color .15s, color .15s; }
+.barra .btn-plataforma:hover { border-color: #fff; background: var(--marca-activo); }
+.barra .btn-plataforma:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.barra .btn-plataforma.volver { border-color: #fff; background: #fff; color: var(--marca-tinta); }
+.barra .btn-plataforma.volver:hover { border-color: #e1ebf5; background: #e1ebf5; color: var(--titulo); }
+@media (max-width: 720px) {
+  .barra .btn-plataforma { justify-content: center; width: 44px; height: 44px; padding: 0; }
+  .barra .btn-plataforma > span:not(.ico) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Espacio aparte: barra marino profundo con un filo ámbar y la etiqueta del modo junto al logo. */
+.modo-plataforma .barra { background: var(--degradado-banda); box-shadow: inset 0 -3px 0 var(--acento); }
+.marca-modo { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border: 1px solid #fff; border-radius: 999px;
+  background: var(--marca-activo); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 1100px) and (min-width: 601px) { .modo-plataforma .barra .marca-logo { width: 190px; } }
+@media (max-width: 600px) {
+  /* Logo más chico para que quepan la etiqueta, "Volver al panel" y el avatar. */
+  .modo-plataforma .barra .marca-logo { width: clamp(96px, calc(100vw - 260px), 160px); }
+  .marca-modo { width: 28px; padding: 0; justify-content: center; font-size: 0; letter-spacing: 0; }
+  .marca-modo > .ico { font-size: 14px !important; }
+}
+
+/* Menú lateral de la administración: "Volver al panel" arriba, con el nombre de la empresa. */
+.sidebar-volver { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; min-height: 52px; margin: 0 0 12px; padding: 8px 12px; border: 1px solid #e3ecf5; border-radius: 12px;
+  background: #f6f9fd; color: var(--titulo); text-decoration: none; transition: background-color .15s, border-color .15s; }
+.sidebar-volver:hover { border-color: var(--borde-marca); background: var(--marca-suave); }
+.sidebar-volver > .ico { flex: 0 0 auto; color: var(--marca); }
+.sidebar-volver-texto { display: grid; min-width: 0; }
+.sidebar-volver-texto strong { font-size: 13px; font-weight: 700; }
+.sidebar-volver-texto small { overflow: hidden; color: #52677b; font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.sidebar-volver:focus-visible { outline: 2px solid var(--marca); outline-offset: -2px; }
+.sidebar-plataforma nav a .contador { background: #fff3d9; color: #8a4f00; }
+.sidebar-plataforma nav a.activo .contador { background: #f5a524; color: #2b1900; }
+@media (min-width: 901px) {
+  .riel-compacto .sidebar-volver { justify-content: center; width: 48px; min-height: 40px; margin: 0 auto 10px; padding: 0; }
+  .riel-compacto .sidebar-volver-texto { display: none; }
+  .riel-compacto .sidebar-plataforma nav a .contador { background: #f5a524; color: #2b1900; }
+}
+
+/* Resumen */
+.plataforma-eyebrow { margin: 0 0 6px !important; color: var(--marca) !important; font-size: 12px !important; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.plataforma-cab h1 { max-width: 760px; }
+
+.plataforma-atender { margin-bottom: 16px; padding: 20px 22px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: 0 4px 12px rgb(42 52 61 / .06); }
+.plataforma-atender h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--titulo); font-size: 20px; line-height: 24px; font-weight: 600; }
+.plataforma-cuenta { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 8px; border-radius: 999px; background: #f5a524; color: #2b1900; font-size: 12px; font-weight: 800; }
+.plataforma-atender ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.plataforma-tarea { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid #eef2f7; border-radius: 12px; background: #fbfdff; color: inherit; text-decoration: none;
+  transition: background-color .15s, border-color .15s; }
+.plataforma-tarea:hover { border-color: var(--borde-marca); background: #f3f9ff; }
+.plataforma-tarea:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+.plataforma-tarea-ico { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border-radius: 50%; background: var(--marca-suave); color: var(--marca-tinta); }
+.plataforma-tarea.tono-alerta .plataforma-tarea-ico { background: #fff3d9; color: #9a5800; }
+.plataforma-tarea.tono-mal .plataforma-tarea-ico { background: #fdeaea; color: #c42b2f; }
+.plataforma-tarea-texto { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.plataforma-tarea-texto strong { color: var(--titulo); font-size: 14px; font-weight: 700; }
+.plataforma-tarea-texto small { color: #52677b; font-size: 12.5px; line-height: 1.45; }
+.plataforma-tarea > .ico:last-child { flex: 0 0 auto; color: var(--control-borde); transition: transform .15s, color .15s; }
+.plataforma-tarea:hover > .ico:last-child { color: var(--marca); transform: translateX(3px); }
+.plataforma-al-dia { display: flex; align-items: center; gap: 12px; margin: 0; padding: 14px 16px; border-radius: 12px; background: #e2f6ec; color: #134d34; font-size: 14px; }
+.plataforma-al-dia > .ico { color: #0e7a4a; }
+
+.plataforma-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.plataforma-area { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 20px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: 0 4px 12px rgb(42 52 61 / .06); }
+.plataforma-area > header { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.plataforma-area-ico { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 12px; background: var(--marca-suave); color: var(--marca); }
+.plataforma-area h2 { min-width: 0; margin: 0; color: var(--titulo); font-size: 20px; line-height: 24px; font-weight: 600; }
+.plataforma-area h2 a { color: inherit; text-decoration: none; }
+.plataforma-area h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.plataforma-area > p { margin: 0; color: #52677b; font-size: 13.5px; line-height: 1.5; }
+.plataforma-area > p[data-actualizando] { color: var(--marca-tinta); font-weight: 600; }
+.plataforma-area dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.plataforma-area dl > div { display: grid; gap: 2px; min-width: 0; padding: 10px 12px; border-radius: 10px; background: #f6f9fd; }
+.plataforma-area dt { color: #52677b; font-size: 11.5px; font-weight: 600; }
+.plataforma-area dd { margin: 0; color: var(--titulo); font-size: 15px; line-height: 1.35; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.plataforma-area dl > div.destacar { background: #fff3d9; }
+.plataforma-area dl > div.destacar dd { color: #8a4f00; }
+.plataforma-area > .btn { align-self: flex-start; margin-top: auto; }
+.plataforma-senal { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #e2f6ec; color: #0e7a4a;
+  font-size: 11px; font-weight: 700; white-space: nowrap; }
+.plataforma-senal::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.plataforma-senal.alerta { background: #fff3d9; color: #9a5800; }
+.plataforma-senal.mal { background: #fdeaea; color: #c42b2f; }
+
+.plataforma-recientes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.modulos .plataforma-recientes .panel { min-width: 0; margin: 0; padding: 20px 22px; border-color: #e8eef4; border-radius: 16px; }
+.plataforma-recientes-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.plataforma-recientes-cab h2 { margin: 0; color: var(--titulo); font-size: 18px; font-weight: 600; }
+.plataforma-recientes-cab a { color: var(--marca); font-size: 13px; font-weight: 700; }
+.plataforma-lista { margin: 0; padding: 0; list-style: none; }
+.plataforma-lista li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #eef2f7; }
+.plataforma-lista li:first-child { border-top: 0; }
+.plataforma-lista .avatar { width: 36px; height: 36px; background: #e1ebf5; color: var(--titulo); font-weight: 700; }
+.plataforma-lista-texto { display: grid; flex: 1; min-width: 0; }
+.plataforma-lista-texto a { overflow: hidden; color: var(--titulo); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; text-overflow: ellipsis; }
+.plataforma-lista-texto a:hover { text-decoration: underline; }
+.plataforma-lista-texto small { color: #52677b; font-size: 12px; }
+
+@media (max-width: 1200px) { .plataforma-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .plataforma-areas, .plataforma-recientes { grid-template-columns: minmax(0, 1fr); }
+  .plataforma-atender { padding: 16px; }
+  .plataforma-cab form, .plataforma-cab form .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .plataforma-tarea > .ico:last-child { transition: none; } }
+
+/* Resumen sin áreas del sitio comercial. */
+.vista-plataforma .sistema-metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plataforma-recientes { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 600px) { .vista-plataforma .sistema-metricas { grid-template-columns: minmax(0, 1fr); } }

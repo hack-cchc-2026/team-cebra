@@ -1,0 +1,252 @@
+/* Pipeline compartido (Seguimiento de licitaciones y Cuentas objetivo), como el pipeline de un CRM:
+   cabecera compacta con selector de vista, resumen por etapas, barra de filtros fija y dos vistas del
+   mismo pipeline: Tablero (kanban, arrastrar entre columnas) y Lista (tabla ordenable, etapa en la fila).
+   Cada página define sus etapas con --e / --e-f (color y fondo) en [data-etapa] y en .carril. */
+.vista-pipeline {
+  --tinta: #2a333d; --suave: #52677b; --tenue: #5b6d80; --linea: #e3eaf2; --linea-suave: #edf1f5;
+  --borde: #b7c5d6; --borde-suave: #dbe4ee; --fuente-cifras: var(--fuente);
+  --seg-sombra: 0 4px 12px rgb(42 52 61 / .06);
+  color: var(--tinta);
+}
+main:has(.vista-pipeline) { background: #f5faff; padding: 32px max(24px, calc((100% - 1520px) / 2)) 48px; }
+
+.vista-pipeline h1 { color: var(--titulo); font-size: clamp(28px, 2.7vw, 38px); line-height: 1.2; letter-spacing: -.025em; font-weight: 300; }
+.vista-pipeline :is(h1, h2) b { font-weight: 700; }
+.vista-pipeline .btn { min-height: 44px; padding: 10px 20px; border-radius: 999px; font-size: 13px; line-height: 1.4; font-weight: 700; }
+.vista-pipeline .btn.primario { background: linear-gradient(105deg, var(--marca), var(--marca-activo)); color: #fff; box-shadow: 0 4px 12px rgb(0 103 216 / .16); }
+.vista-pipeline .btn.primario:hover { background: var(--marca-activo); box-shadow: 0 6px 16px rgb(0 103 216 / .2); }
+.vista-pipeline .btn.chico { min-height: 40px; padding: 8px 16px; font-size: 12px; }
+
+.vista-pipeline .tablero-barra { gap: 12px; margin-bottom: 16px; padding: 16px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: var(--seg-sombra); }
+.vista-pipeline .tablero-barra .buscador { flex: 1 1 300px; max-width: none; min-height: 44px; padding: 0 14px; border: 1px solid #ced7e0; border-radius: 999px; background: #fff; }
+.vista-pipeline .tablero-barra .buscador input { min-height: 42px; padding: 0 0 0 28px; border: 0; border-radius: 0; background: transparent; color: var(--tinta); font-size: 14px; box-shadow: none; }
+.vista-pipeline .tablero-barra .buscador:focus-within { border-color: var(--marca); box-shadow: 0 0 0 3px rgb(0 103 216 / .12); }
+.vista-pipeline .tablero-barra .buscador input::placeholder { color: #63778e; }
+.vista-pipeline .tablero-barra select { min-height: 44px; max-width: 100%; border: 1px solid #ced7e0; border-radius: 10px; color: var(--tinta); font-size: 13px; }
+.vista-pipeline .tablero-barra .filtro-plazo { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; padding: 0 4px; color: var(--suave); font-size: 13px; }
+.vista-pipeline .tablero-filtrado { padding: 10px 14px; border-radius: 10px; background: #eaf4ff; font-size: 13px; line-height: 1.6; }
+@media (max-width: 700px) { .con-js .vista-pipeline .etapas-movil { display: flex; gap: 8px; margin: 0 0 16px; padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #ced7e0 transparent; }
+}
+.vista-pipeline .etapas-movil button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #dbe4ee; border-radius: 999px; background: #fff; color: var(--suave); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.vista-pipeline .etapas-movil button::before { content: ''; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--e, #0aa3c2); }
+.vista-pipeline .etapas-movil button[aria-pressed=true] { border-color: var(--borde-marca); background: var(--marca-suave); color: var(--titulo); box-shadow: inset 0 0 0 1px var(--marca-contenedor); }
+.vista-pipeline .etapas-movil button:hover { border-color: var(--borde-marca); color: var(--titulo); }
+.vista-pipeline .etapas-movil button span { min-width: 23px; padding: 1px 6px; border-radius: 999px; background: #f0f2f5; color: #52677b; font-size: 11px; font-variant-numeric: tabular-nums; }
+.vista-pipeline .tablero { grid-template-columns: repeat(5, minmax(256px, 1fr)); gap: 16px; padding: 2px 2px 16px; scrollbar-width: thin; scrollbar-color: #b7cce2 #edf3f9; scroll-padding: 2px; }
+.vista-pipeline .carril { gap: 14px; padding: 16px 10px 12px; border: 1px solid #e1e9f2; border-radius: 16px; background: #edf3f9; }
+.vista-pipeline .carril-cab { min-height: 66px; padding: 0 6px; }
+.vista-pipeline .carril-cab h3 { gap: 8px; color: var(--titulo); font-size: 14px; line-height: 1.4; font-weight: 700; }
+.vista-pipeline .carril-punto { flex-shrink: 0; width: 8px; height: 8px; }
+.vista-pipeline .carril-cab p { margin-top: 7px; color: var(--suave); font-size: 12px; line-height: 1.5; }
+.vista-pipeline .carril-cuenta { min-width: 25px; padding: 2px 7px; color: var(--titulo); font-size: 12px; }
+.vista-pipeline .zona { gap: 12px; min-height: 140px; padding: 3px 3px 10px; }
+
+.vista-pipeline .tarjeta { gap: 10px; padding: 16px; border: 1px solid #e3eaf2; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgb(42 52 61 / .07); }
+.vista-pipeline .tarjeta:hover { border-color: var(--borde-marca); box-shadow: 0 6px 18px rgb(0 103 216 / .12); }
+.vista-pipeline .tarjeta::before { top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; }
+.vista-pipeline .tarjeta-codigo { color: #63778e; font-size: 11px; letter-spacing: .01em; }
+.vista-pipeline .tarjeta-titulo { color: var(--titulo); font-size: 14px; line-height: 1.5; font-weight: 700; -webkit-line-clamp: 4; }
+.vista-pipeline .tarjeta-org { color: var(--suave); font-size: 12px; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+.vista-pipeline .tarjeta-org a { color: var(--marca-tinta); text-decoration: none; }
+.vista-pipeline .tarjeta-org a:hover { text-decoration: underline; }
+.vista-pipeline .tarjeta-plazo { gap: 6px; padding: 5px 8px; color: var(--suave); background: #f5f7fa; font-size: 11px; line-height: 1.4; }
+.vista-pipeline .tarjeta-plazo[data-urgencia=media] { color: #8c5200; background: #fff1d7; }
+.vista-pipeline .tarjeta-plazo[data-urgencia=alta] { color: #b42332; background: #ffedf0; }
+.vista-pipeline .tarjeta-pie { gap: 8px; margin-top: 2px; padding-top: 12px; }
+.vista-pipeline .tarjeta-monto { color: var(--titulo); font-size: 17px; font-weight: 700; }
+.vista-pipeline .tarjeta-avanzar { width: 36px; height: 36px; border-color: #dbe4ee; color: var(--marca); }
+.vista-pipeline .mini-dato { font-size: 11px; }
+.vista-pipeline .mini-avatar { width: 28px; height: 28px; }
+
+.vista-pipeline .zona-vacia { border-color: #cedbe8; color: #63778e; font-size: 12px; line-height: 1.6; }
+.vista-pipeline .zona-orientacion { gap: 16px; min-height: 282px; padding: 24px 16px; background: rgb(255 255 255 / .45); }
+.vista-pipeline .zona-orientacion strong { color: var(--titulo); font-size: 14px; font-weight: 700; line-height: 1.5; }
+.vista-pipeline .zona-orientacion p { font-size: 12px; }
+.vista-pipeline .zona-orientacion .btn { padding-inline: 16px; background: #fff; font-size: 12px; }
+.vista-pipeline .zona-ilustracion { width: 56px; height: 56px; border-radius: 16px; background: #e5f2ff; color: var(--marca); }
+
+@media (min-width: 1680px) {
+  .vista-pipeline .tablero { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  main:has(.vista-pipeline) { padding: 24px 16px 32px; }
+  .vista-pipeline .tablero-barra { gap: 12px; padding: 14px; }
+  .vista-pipeline .tablero-barra .buscador { flex-basis: 100%; }
+  .vista-pipeline .tablero-barra select { flex: 1 1 100%; }
+  .vista-pipeline .tablero-barra .buscador input { font-size: 16px; }
+  .vista-pipeline .etapas-movil { margin-right: -16px; padding-right: 16px; }
+  .con-js .vista-pipeline .tablero { grid-template-columns: minmax(0, 1fr); padding: 2px; }
+  .vista-pipeline .carril { padding: 16px 10px; }
+  .vista-pipeline .carril-cab { min-height: 0; padding-bottom: 2px; }
+  .vista-pipeline .tarjeta { padding: 18px; }
+  .vista-pipeline .tarjeta-avanzar { width: 44px; height: 44px; }
+}
+
+/* Acento naranjo discreto para plazos próximos. Acciones y selección siguen azules. */
+.vista-pipeline .tarjeta-plazo[data-urgencia=media] { color: var(--acento-texto); background: var(--acento-fondo); }
+
+/* Cabecera: título y, a la derecha, el selector Tablero | Lista y la acción principal. */
+.pipeline-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.vista-pipeline .pipeline-cab h1 { font-size: clamp(26px, 2.3vw, 32px); }
+.pipeline-cab-titulo p { margin-top: 6px; color: var(--suave); font-size: 14px; line-height: 1.5; }
+.pipeline-cab-acciones { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.selector-vista { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #d5e0eb; border-radius: 999px; background: #fff; }
+.selector-vista a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 16px; border-radius: 999px; color: var(--suave); font-size: 13px; font-weight: 700; text-decoration: none; transition: background-color .15s, color .15s; }
+.selector-vista a:hover { background: var(--marca-suave); color: var(--titulo); }
+.selector-vista a[aria-current=page] { background: var(--marino); color: #fff; }
+
+/* Resumen: métricas en una línea y la distribución por etapa (ancho según cantidad; clic = ir a la etapa). */
+.pipeline-resumen { display: grid; gap: 20px; margin-bottom: 16px; padding: 20px 24px; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: var(--seg-sombra); }
+.pipeline-metricas { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); margin: 0; }
+.pipeline-metricas > div { min-width: 0; padding: 0 20px; border-left: 1px solid var(--linea-suave); }
+.pipeline-metricas > div:first-child { padding-left: 0; border-left: 0; }
+.pipeline-metricas dt { display: flex; align-items: center; gap: 6px; color: var(--suave); font-size: 12px; font-weight: 700; }
+.pipeline-metricas dt .ico { color: #7c8da6; }
+.pipeline-metricas dd { margin: 4px 0 0; }
+.pipeline-metricas strong { display: block; color: var(--titulo); font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.pipeline-metricas .metrica-principal strong { font-size: 30px; }
+.pipeline-metricas dd span { display: block; margin-top: 2px; color: var(--suave); font-size: 12px; line-height: 1.45; }
+.pipeline-etapas { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pipeline-etapas li { flex: var(--peso, 1) 1 0; min-width: 104px; transition: flex-grow .3s; }
+.pipeline-etapas button { display: grid; gap: 6px; width: 100%; padding: 0 0 2px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.etapa-barra { display: block; height: 10px; border-radius: 999px; background: var(--e); opacity: .9; transition: opacity .15s, box-shadow .15s; }
+.pipeline-etapas button:hover .etapa-barra { opacity: 1; box-shadow: 0 0 0 3px var(--e-f); }
+.pipeline-etapas button[aria-pressed=true] .etapa-barra { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--e); }
+.etapa-nombre { color: var(--tinta); font-size: 12px; font-weight: 700; line-height: 1.3; }
+.etapa-cifras { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.etapa-cifras strong { color: var(--titulo); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.etapa-cifras span { color: var(--suave); font-size: 12px; font-variant-numeric: tabular-nums; }
+.vista-pipeline .pipeline-etapas button:focus-visible { outline-offset: 4px; border-radius: 8px; }
+
+/* Barra de filtros fija bajo la barra superior, común a las dos vistas. */
+.vista-pipeline .pipeline-barra { position: sticky; top: calc(var(--suite-alto) + 8px); z-index: 6; gap: 10px; padding: 10px 12px; border-radius: 14px; }
+.vista-pipeline .pipeline-barra .buscador { flex: 1 1 220px; min-height: 40px; }
+.vista-pipeline .pipeline-barra select { flex: 0 1 auto; width: auto; }
+.vista-pipeline .pipeline-barra .buscador input { min-height: 38px; }
+.vista-pipeline .pipeline-barra select { min-height: 40px; }
+.vista-pipeline .pipeline-barra .filtro-plazo { min-height: 40px; padding: 0 12px; border: 1px solid #ced7e0; border-radius: 999px; cursor: pointer; }
+.vista-pipeline .pipeline-barra .filtro-plazo:has(:checked) { border-color: var(--borde-marca); background: var(--marca-suave); color: var(--titulo); }
+.pipeline-total { margin: 0 4px 0 auto; color: var(--suave); font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Tablero: columnas altas, total de la etapa como cifra principal y color de etapa arriba. */
+.vista-pipeline .carril { border-top: 3px solid var(--e); min-height: calc(100vh - var(--suite-alto) - 150px); }
+.vista-pipeline .carril-cab { min-height: 0; padding: 0 6px 2px; }
+.vista-pipeline .carril-cab .carril-total { margin-top: 6px; }
+.vista-pipeline .carril-total strong { color: var(--titulo); font-size: 18px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.vista-pipeline .carril-cab .carril-ayuda { margin-top: 2px; color: var(--tenue); font-size: 12px; }
+.vista-pipeline .zona { max-height: calc(100vh - var(--suite-alto) - 250px); }
+.vista-pipeline .carril.resaltado { animation: carril-resaltado 1.2s ease; }
+@keyframes carril-resaltado { 0%, 40% { box-shadow: 0 0 0 3px var(--e-f), 0 0 0 4px var(--e); } 100% { box-shadow: none; } }
+
+/* Lista: una fila por registro; la etapa se cambia en la misma fila. Cada página fija el ancho de sus columnas. */
+.lista-pipeline { overflow-x: auto; border: 1px solid #e8eef4; border-radius: 16px; background: #fff; box-shadow: var(--seg-sombra); scrollbar-width: thin; }
+.tabla-pipeline { width: 100%; min-width: 680px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.tabla-pipeline thead th { padding: 0; border-bottom: 1px solid var(--linea); background: #f7fafd; text-align: left; white-space: nowrap; }
+.tabla-pipeline thead th:first-child { border-top-left-radius: 16px; }
+.tabla-pipeline thead th:last-child { border-top-right-radius: 16px; }
+.tabla-pipeline thead button { display: inline-flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--suave); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.tabla-pipeline thead button:hover { color: var(--titulo); }
+.tabla-pipeline .orden-ico { width: 0; height: 0; border: 4px solid transparent; opacity: 0; }
+.tabla-pipeline th[aria-sort=ascending] .orden-ico { border-bottom-color: currentColor; border-top-width: 0; opacity: 1; }
+.tabla-pipeline th[aria-sort=descending] .orden-ico { border-top-color: currentColor; border-bottom-width: 0; opacity: 1; }
+.tabla-pipeline th[aria-sort] button { color: var(--titulo); }
+.tabla-pipeline tbody :is(th, td) { padding: 12px 16px; border-top: 1px solid var(--linea-suave); vertical-align: middle; text-align: left; font-weight: 400; white-space: normal; }
+.tabla-pipeline tbody tr:first-child :is(th, td) { border-top: 0; }
+.fila-pipeline { cursor: pointer; transition: background-color .12s; }
+.fila-pipeline:hover { background: #f7fbff; }
+.fila-pipeline > th { background: transparent; box-shadow: inset 3px 0 0 var(--e); }
+.fila-pipeline.saliendo, .fila-pipeline[hidden] { display: none; }
+.fila-titulo { display: -webkit-box; overflow: hidden; color: var(--titulo); font-size: 14px; font-weight: 700; line-height: 1.4; text-decoration: none; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.fila-titulo:hover { color: var(--marca-tinta); text-decoration: underline; }
+.fila-meta { display: block; margin-top: 2px; overflow: hidden; color: var(--suave); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.fila-codigo { font-variant-numeric: tabular-nums; }
+.fila-aviso { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--ambar-f, #fff3d9); color: #8c5200; font-size: 11px; font-weight: 700; }
+
+.fila-aviso[data-tipo=resultado] { background: #e2f6ec; color: #0d6b38; }
+.fila-aviso[data-tipo=desierta] { background: #f0f2f5; color: var(--suave); }
+.etapa-select { position: relative; display: inline-flex; }
+.etapa-select::before { content: ''; position: absolute; left: 11px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--e); pointer-events: none; }
+.etapa-select::after { content: ''; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid var(--e); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+.etapa-select select { min-height: 32px; padding: 4px 30px 4px 24px; border: 1px solid transparent; border-radius: 999px; background: var(--e-f); color: var(--tinta); font: inherit; font-size: 12px; font-weight: 700; appearance: none; cursor: pointer; }
+.etapa-select select:hover { border-color: var(--e); }
+.fila-responsable { display: inline-flex; align-items: center; gap: 8px; max-width: 180px; }
+.fila-responsable-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vista-pipeline .tenue { color: #66778c; }
+.tabla-pipeline .col-monto { text-align: right; }
+.tabla-pipeline thead .col-monto button { justify-content: flex-end; }
+.tabla-pipeline tbody .col-monto { color: var(--titulo); font-size: 14px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fila-cierre { display: block; color: var(--tinta); font-weight: 600; white-space: nowrap; }
+.fila-pipeline:is([data-etapa=interesa], [data-etapa=preparando]) .fila-cierre[data-urgencia=media] { color: #b05a00; }
+.fila-pipeline:is([data-etapa=interesa], [data-etapa=preparando]) .fila-cierre[data-urgencia=alta] { color: #b42332; }
+
+.col-cierre small { display: block; margin-top: 2px; color: var(--suave); font-size: 11px; line-height: 1.4; }
+.fila-pasos { display: inline-flex; align-items: center; gap: 8px; }
+.fila-pasos-barra { width: 56px; height: 6px; overflow: hidden; border-radius: 999px; background: #edf1f5; }
+.fila-pasos-barra span { display: block; height: 100%; border-radius: inherit; background: var(--marca); }
+.fila-pasos-n { color: var(--suave); font-size: 12px; font-variant-numeric: tabular-nums; }
+.fila-score { display: inline-grid; place-items: center; min-width: 34px; padding: 3px 8px; border-radius: 999px; background: var(--marca-suave); color: var(--marca-tinta); font-size: 12px; font-weight: 700; }
+.lista-vacia { display: grid; justify-items: center; gap: 8px; padding: 48px 16px; color: var(--suave); text-align: center; }
+.lista-vacia[hidden] { display: none; }
+.lista-vacia strong { color: var(--titulo); font-size: 15px; }
+.lista-vacia p { margin: 0; font-size: 13px; }
+.lista-nota { display: flex; align-items: flex-start; gap: 6px; margin: 12px 4px 0; color: var(--suave); font-size: 12px; line-height: 1.5; }
+.lista-nota a { color: var(--marca-tinta); }
+
+/* Días en la etapa: discreto mientras está al día; naranjo cuando pasa el plazo de la etapa ("sin avanzar"). */
+.dias-etapa { display: inline-flex; align-items: center; gap: 4px; color: var(--tenue); font-size: 11px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dias-etapa .ico { flex: 0 0 auto; }
+.dias-etapa[data-estancada] { padding: 1px 8px 1px 6px; border-radius: 999px; background: var(--acento-fondo, #fff2e6); color: var(--acento-texto, #a94b08); }
+.tabla-pipeline .col-etapa .dias-etapa { display: flex; width: fit-content; margin-top: 6px; }
+.carril-cab .carril-estancadas { display: inline-flex; margin-top: 8px; padding: 2px 10px; border-radius: 999px; background: var(--acento-fondo, #fff2e6); color: var(--acento-texto, #a94b08); font-size: 11px; font-weight: 700; }
+.carril-cab .carril-estancadas[hidden] { display: none; }
+
+/* Con menos ancho, la tabla prioriza lo principal, la etapa, el monto y el cierre. */
+@media (max-width: 1320px) {
+  .tabla-pipeline .col-score { display: none; }
+}
+@media (max-width: 1180px) {
+  .tabla-pipeline .col-pasos { display: none; }
+  .fila-responsable-nombre { display: none; }
+}
+@media (min-width: 701px) and (max-width: 1120px) {
+  .pipeline-metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .pipeline-metricas > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 700px) {
+  .pipeline-cab { align-items: stretch; }
+  .pipeline-cab-acciones, .selector-vista { width: 100%; }
+  .selector-vista a { flex: 1; justify-content: center; }
+  .pipeline-cab-acciones .btn { width: 100%; }
+  .pipeline-resumen { padding: 16px; }
+  .pipeline-metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .pipeline-metricas > div { padding: 0 12px; }
+  .pipeline-metricas > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .pipeline-metricas .metrica-principal strong { font-size: 24px; }
+  .pipeline-metricas strong { font-size: 20px; }
+  .pipeline-etapas { overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: thin; }
+  .pipeline-etapas li { min-width: 92px; }
+  .vista-pipeline .pipeline-barra { position: static; }
+  .pipeline-total { flex-basis: 100%; margin: 0; }
+  .vista-pipeline .carril { min-height: 0; }
+  /* La tabla se apila: una tarjeta por registro con etapa y monto, responsable y cierre. */
+  .tabla-pipeline { min-width: 0; table-layout: auto; }
+  .tabla-pipeline thead { display: none; }
+  .tabla-pipeline tbody { display: block; }
+  .fila-pipeline { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 14px 16px; border-top: 1px solid var(--linea-suave); box-shadow: inset 3px 0 0 var(--e); }
+  .fila-pipeline:first-child { border-top: 0; }
+  .fila-pipeline[hidden], .fila-pipeline.saliendo { display: none; }
+  .tabla-pipeline tbody .fila-pipeline > :is(th, td) { width: auto; padding: 0; border: 0; box-shadow: none; }
+  .fila-pipeline > .col-principal { grid-column: 1 / -1; }
+  .fila-pipeline > .col-etapa { grid-column: 1; grid-row: 2; }
+  .fila-pipeline > .col-monto { grid-column: 2; grid-row: 2; align-self: center; }
+  .fila-pipeline > .col-responsable { grid-column: 1; grid-row: 3; }
+  .fila-pipeline > .col-cierre { grid-column: 2; grid-row: 3; text-align: right; }
+  .tabla-pipeline .col-pasos, .tabla-pipeline .col-score { display: none; }
+  .fila-responsable-nombre { display: inline; }
+  .fila-responsable { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-etapas li, .etapa-barra, .selector-vista a, .fila-pipeline { transition: none; }
+  .vista-pipeline .carril.resaltado { animation: none; }
+}
+.vista-pipeline :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid var(--marca); outline-offset: 3px; }

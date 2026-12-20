@@ -1,0 +1,10 @@
+# Fuera de public/ nada debe servirse por web (config, bin, sql, storage, .env).
+# En cPanel el document root apunta a licitapp/public; esto protege si se sube todo bajo public_html.
+Require all denied
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+    Require all granted
+    RewriteEngine On
+    # Solo public/ se puede servir; config, bin, sql, storage y .env siguen bloqueados.
+    RewriteRule ^(?!(?:public(?:/|$)|index\.php$|$)) - [F,L]
+</IfModule>

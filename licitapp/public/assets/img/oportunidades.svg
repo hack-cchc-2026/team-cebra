@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" font-family="'Google Sans', Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="azulVioleta" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#295eff"/>
+      <stop offset="1" stop-color="#6b2cf5"/>
+    </linearGradient>
+    <linearGradient id="barra" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#295eff"/>
+      <stop offset="1" stop-color="#8a5cff"/>
+    </linearGradient>
+    <radialGradient id="brilloVioleta" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7c4dff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7c4dff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="brilloAzul" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3f7bff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#3f7bff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000a3d" flood-opacity=".38"/>
+    </filter>
+    <filter id="neon" x="-10%" y="-50%" width="120%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Brillos de fondo -->
+  <circle cx="380" cy="120" r="170" fill="url(#brilloVioleta)"/>
+  <circle cx="150" cy="270" r="150" fill="url(#brilloAzul)"/>
+
+  <!-- Trazo de neón -->
+  <path d="M8 318 C 120 268, 210 352, 316 300 S 470 250, 514 286" fill="none" stroke="#7d9bff" stroke-width="2.2" stroke-linecap="round" filter="url(#neon)" opacity=".85"/>
+
+  <!-- Tarjeta de fondo, girada -->
+  <rect x="104" y="98" width="306" height="182" rx="24" fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".28" transform="rotate(-7 257 189)"/>
+
+  <!-- Tarjeta principal: una oportunidad -->
+  <g filter="url(#sombra)">
+    <rect x="120" y="70" width="324" height="196" rx="22" fill="#ffffff"/>
+  </g>
+  <circle cx="178" cy="130" r="30" fill="none" stroke="#e4eaff" stroke-width="8"/>
+  <circle cx="178" cy="130" r="30" fill="none" stroke="url(#azulVioleta)" stroke-width="8" stroke-linecap="round" stroke-dasharray="162 188.5" transform="rotate(-90 178 130)"/>
+  <text x="178" y="137" text-anchor="middle" font-size="20" font-weight="700" fill="#0a2366">86</text>
+  <rect x="226" y="106" width="176" height="12" rx="6" fill="#0a2366"/>
+  <rect x="226" y="126" width="132" height="10" rx="5" fill="#c8d4f7"/>
+  <circle cx="230" cy="153" r="4" fill="#8aa2e8"/>
+  <rect x="240" y="149" width="64" height="8" rx="4" fill="#dce4fb"/>
+  <circle cx="318" cy="153" r="4" fill="#8aa2e8"/>
+  <rect x="328" y="149" width="48" height="8" rx="4" fill="#dce4fb"/>
+  <rect x="146" y="180" width="104" height="26" rx="13" fill="#e4ebff"/>
+  <path d="m158 193 4 4 8-8" fill="none" stroke="#295eff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="177" y="198" font-size="11.5" font-weight="700" fill="#1f49d6">Afinidad alta</text>
+  <rect x="258" y="180" width="110" height="26" rx="13" fill="#efe8ff"/>
+  <circle cx="272" cy="193" r="4.5" fill="#6b2cf5"/>
+  <text x="282" y="198" font-size="11.5" font-weight="700" fill="#5521c9">Cierra mañana</text>
+  <text x="420" y="134" text-anchor="end" font-size="22" font-weight="700" fill="#0a2366">$18 M</text>
+  <line x1="146" y1="222" x2="420" y2="222" stroke="#e7ecf8" stroke-width="2"/>
+  <rect x="146" y="234" width="92" height="22" rx="11" fill="#295eff"/>
+  <text x="192" y="249" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Me sirve</text>
+  <rect x="246" y="234" width="84" height="22" rx="11" fill="none" stroke="#295eff" stroke-width="1.6"/>
+  <text x="288" y="249" text-anchor="middle" font-size="11" font-weight="700" fill="#295eff">Ver detalle</text>
+
+  <!-- Tarjeta flotante: gasto del comprador -->
+  <g filter="url(#sombra)">
+    <rect x="30" y="262" width="150" height="110" rx="20" fill="#ffffff"/>
+  </g>
+  <rect x="48" y="278" width="72" height="9" rx="4.5" fill="#c8d4f7"/>
+  <rect x="50" y="322" width="20" height="34" rx="5" fill="url(#barra)" opacity=".55"/>
+  <rect x="77" y="304" width="20" height="52" rx="5" fill="url(#barra)" opacity=".75"/>
+  <rect x="104" y="314" width="20" height="42" rx="5" fill="url(#barra)" opacity=".6"/>
+  <rect x="131" y="294" width="20" height="62" rx="5" fill="url(#barra)"/>
+
+  <!-- Burbuja de alerta -->
+  <g filter="url(#sombra)">
+    <circle cx="456" cy="64" r="32" fill="#ffffff"/>
+  </g>
+  <path d="M446 72v-9a10 10 0 0 1 20 0v9l3 4h-26z M452 80a4 4 0 0 0 8 0" fill="none" stroke="#295eff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="480" cy="42" r="13" fill="#3d16f8" stroke="#ffffff" stroke-width="3"/>
+  <text x="480" y="46.5" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">12</text>
+
+  <!-- Lupa -->
+  <g filter="url(#sombra)">
+    <circle cx="74" cy="112" r="30" fill="url(#azulVioleta)"/>
+  </g>
+  <circle cx="70" cy="108" r="10" fill="none" stroke="#ffffff" stroke-width="3.2"/>
+  <path d="m77.5 115.5 9 9" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Destellos -->
+  <circle cx="260" cy="36" r="3" fill="#ffffff" opacity=".8"/>
+  <circle cx="500" cy="200" r="2.5" fill="#ffffff" opacity=".7"/>
+  <circle cx="30" cy="190" r="2" fill="#ffffff" opacity=".6"/>
+  <path d="M232 318l3.2 7.8 7.8 3.2-7.8 3.2-3.2 7.8-3.2-7.8-7.8-3.2 7.8-3.2z" fill="#ffffff" opacity=".85"/>
+  <path d="M492 128l2.2 5.4 5.4 2.2-5.4 2.2-2.2 5.4-2.2-5.4-5.4-2.2 5.4-2.2z" fill="#b9c8ff"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "_nota": "Perfil piloto de Cebra (agencia de marketing). Calibrado el 2026-10-04 con licitaciones reales; ajustar con el feedback del panel.",
+  "servicios": [
+    "marketing", "marketing digital", "publicidad", "publicidad digital", "campaña publicitaria", "campaña comunicacional",
+    "campaña de difusión", "campañas de difusión", "difusión", "comunicación estratégica", "asesoría comunicacional",
+    "plan de medios", "redes sociales", "community manager", "contenido digital", "branding", "identidad corporativa",
+    "imagen corporativa", "diseño gráfico", "producción audiovisual", "video institucional", "SEO", "SEM", "Google Ads",
+    "posicionamiento web", "sitio web", "página web", "desarrollo web", "portal web", "landing page", "CRM", "HubSpot",
+    "automatización de marketing", "email marketing", "estudio de mercado"
+  ],
+  "terminos_genericos": ["capacitación", "curso", "taller", "seminario", "charla", "diplomado", "asesoría", "consultoría"],
+  "rubros_unspsc": ["8210", "8214", "801415", "80141601", "80141602", "80141604", "80141607", "811121", "821117"],
+  "sectores": [],
+  "regiones": [],
+  "monto_min_clp": 1000000,
+  "monto_max_clp": 80000000,
+  "capacidades": ["HubSpot", "Google Ads", "Meta Ads", "SEO", "n8n", "WordPress", "email marketing", "analítica web"],
+  "exclusiones": [
+    "obra civil", "construcción", "alimentos", "medicamentos", "vehículos", "servicio de aseo", "insumos médicos",
+    "material de referencia", "uniformes", "vestuario", "mobiliario", "combustible"
+  ],
+  "umbral": 50
+}

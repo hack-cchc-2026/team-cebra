@@ -1,0 +1,105 @@
+/* Acceso: composición propia, sin alterar los componentes del panel. */
+.acceso-pagina { background: #fff; color: #182d44; }
+.acceso-main { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 24px; width: min(1600px, 100%); min-height: 100svh; margin: 0 auto; padding: 20px; }
+.acceso-forma { display: flex; flex-direction: column; min-width: 0; padding: 24px clamp(24px, 4.4vw, 76px) 14px; }
+.acceso-marca { max-width: 100%; display: inline-flex; align-items: center; align-self: flex-start; }
+.acceso-marca .marca-logo { display: flex; align-items: center; width: 260px; max-width: 100%; height: auto; aspect-ratio: 3 / 1; }
+.acceso-contenido { width: 100%; max-width: 400px; margin: auto; padding: 52px 0 42px; }
+.acceso-etiqueta { display: block; margin-bottom: 17px; color: #536990; font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.acceso-encabezado h1 { color: #14304e; font-size: clamp(30px, 3vw, 42px); line-height: 1.14; letter-spacing: -.045em; font-weight: 650; }
+.acceso-encabezado h1 > span { color: var(--marca); }
+.acceso-encabezado p { max-width: 330px; margin-top: 16px; color: #62708a; font-size: 15px; line-height: 1.65; }
+.acceso-formulario { display: grid; gap: 22px; margin-top: 34px; }
+.acceso-formulario .aviso { margin: 0; font-size: 14px; }
+.acceso-campo { display: grid; gap: 9px; }
+.acceso-campo label { font-size: 13px; font-weight: 600; color: #29425c; }
+.acceso-input { position: relative; }
+.acceso-input > .ico { position: absolute; z-index: 1; left: 16px; top: 50%; transform: translateY(-50%); color: #78869f; pointer-events: none; }
+.acceso-input input { display: block; width: 100%; height: 54px; min-width: 0; padding: 0 16px 0 47px; border: 1px solid var(--control-borde); border-radius: 12px; background: #f9fbfe; color: #14304e; font-size: 16px; transition: border-color .16s, box-shadow .16s, background .16s; }
+.acceso-input input::placeholder { color: var(--texto-secundario); font-size: 14px; }
+.acceso-input input:hover { border-color: var(--marca); }
+.acceso-input input:focus { outline: none; background: #fff; border-color: var(--marca); box-shadow: 0 0 0 4px rgb(0 103 216 / .10); }
+.acceso-input input[aria-invalid="true"] { border-color: #c42b2f; }
+.acceso-input input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgb(196 43 47 / .10); }
+.acceso-input-clave input { padding-right: 86px; }
+.acceso-ver-clave { position: absolute; inset: 5px 6px 5px auto; min-width: 68px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: var(--marca-tinta); font-size: 12px; font-weight: 600; cursor: pointer; }
+.acceso-ver-clave:hover { background: #edf6ff; }
+.acceso-formulario .acceso-submit { display: flex; justify-content: space-between; width: 100%; min-height: 54px; margin-top: 3px; padding: 0 20px; border-radius: 12px; background: var(--marca); font-size: 15px; font-weight: 600; box-shadow: 0 8px 18px rgb(0 103 216 / .16); }
+.acceso-formulario .acceso-submit:hover { background: var(--marca-activo); box-shadow: 0 10px 22px rgb(0 103 216 / .22); }
+.acceso-formulario .acceso-submit:disabled { opacity: .7; cursor: wait; }
+.acceso-ayuda { margin-top: 23px; }
+.acceso-ayuda summary { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 9px 0; list-style: none; color: #526586; font-size: 13px; cursor: pointer; border-radius: 6px; }
+.acceso-ayuda summary::-webkit-details-marker { display: none; }
+.acceso-ayuda[open] summary > .ico { transform: rotate(180deg); }
+.acceso-ayuda p { margin-top: 10px; padding: 14px 16px; border-radius: 10px; background: #f4f8fc; color: #526586; font-size: 13px; line-height: 1.6; }
+.acceso-pie { color: #5d6d84; font-size: 11px; text-align: center; line-height: 1.6; }
+.acceso-historia { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 740px; overflow: hidden; border-radius: 28px; background: var(--degradado-banda); color: #fff; isolation: isolate; }
+.acceso-historia::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgb(0 74 156 / .3), transparent 70%); }
+.acceso-historia-texto { position: relative; z-index: 1; padding: clamp(34px, 4.6vw, 68px) clamp(30px, 4vw, 60px) 0; }
+.acceso-distintivo { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 8px 12px; border: 1px solid rgb(191 214 255 / .24); border-radius: 30px; color: #fff; background: rgb(255 255 255 / .06); font-size: 11px; }
+.acceso-historia h2 { margin: 28px 0 20px; color: #fff; font-size: clamp(36px, 3.6vw, 56px); line-height: 1.13; letter-spacing: -.045em; font-weight: 600; }
+.acceso-historia h2 span { color: #fff; }
+.acceso-historia-texto > p { max-width: 350px; color: #fff; font-size: 15px; line-height: 1.7; }
+.acceso-visual { position: relative; min-height: 260px; height: clamp(270px, 28vw, 390px); margin-top: 12px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 82%, transparent); }
+.acceso-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 93% center; }
+.acceso-beneficios { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 12px clamp(30px, 4vw, 60px) 38px; list-style: none; }
+.acceso-beneficios li { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.acceso-beneficios .ico { margin-bottom: 5px; color: #fff; }
+.acceso-beneficios strong { color: #fff; font-size: 13px; font-weight: 600; }
+.acceso-beneficios li > span:last-child { color: #fff; font-size: 11px; line-height: 1.6; }
+@media (min-width: 1600px) { .acceso-main { min-height: min(100svh, 1000px); } }
+@media (max-width: 1100px) {
+  .acceso-main { gap: 12px; padding: 16px; }
+  .acceso-forma { padding: 24px 28px 14px; }
+  .acceso-historia { min-height: 700px; }
+  .acceso-historia-texto { padding: 38px 30px 0; }
+  .acceso-beneficios { gap: 15px; padding: 12px 30px 32px; }
+}
+@media (max-width: 820px) {
+  .acceso-main { display: block; min-height: 100svh; padding: 0; }
+  .acceso-forma { min-height: 100svh; width: min(520px, 100%); margin: 0 auto; padding: 30px 34px 22px; }
+  .acceso-historia { display: none; }
+  .acceso-contenido { padding: 48px 0 36px; }
+  .acceso-encabezado h1 { font-size: 38px; }
+}
+@media (max-width: 380px) {
+  .acceso-forma { padding: 24px 22px 20px; }
+  .acceso-marca .marca-logo { width: 220px; }
+  .acceso-contenido { padding-top: 36px; }
+  .acceso-encabezado h1 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .acceso-pagina *, .acceso-pagina *::before { transition: none !important; } }
+
+/* Registro: enlace entre entrada y registro, y campo trampa contra bots (fuera de la vista y del lector). */
+.acceso-alterno { margin: 16px 0 0; color: #52677b; font-size: 13.5px; text-align: center; }
+.acceso-alterno a { color: var(--marca); font-weight: 700; }
+.campo-trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.acceso-pie a { color: inherit; text-decoration: underline; }
+.acceso-acepta { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 2px; color: #4a5672; font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+.acceso-acepta input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--marca); }
+.acceso-acepta a { color: var(--marca); font-weight: 600; }
+
+/* Rol de mercado (registro): elección ofertante / demandante y campos opcionales. */
+.acceso-tipo { display: grid; gap: 9px; border: 0; padding: 0; margin: 0; }
+.acceso-tipo legend { font-size: 13px; font-weight: 600; color: #29425c; padding: 0; }
+.acceso-opcion { display: flex; gap: 11px; align-items: flex-start; padding: 13px 15px; border: 1px solid var(--control-borde); border-radius: 12px; background: #f9fbfe; cursor: pointer; transition: border-color .16s, box-shadow .16s, background .16s; }
+.acceso-opcion:hover { border-color: var(--marca); }
+.acceso-opcion.activa, .acceso-opcion:focus-within { border-color: var(--marca); background: #fff; box-shadow: 0 0 0 4px rgb(0 103 216 / .10); }
+.acceso-opcion input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--marca); }
+.acceso-opcion-texto { display: grid; gap: 2px; }
+.acceso-opcion-texto strong { font-size: 14px; color: #14304e; }
+.acceso-opcion-texto small { font-size: 13px; color: #5a6a86; line-height: 1.4; }
+.acceso-opcional { font-weight: 500; color: var(--texto-secundario); }
+.acceso-ayuda { font-size: 12.5px; color: #5a6a86; line-height: 1.4; margin: 0; }
+
+/* Acceso minimalista compartido con el registro. */
+.acceso-main { display: block; width: min(560px, 100%); min-height: 100svh; padding: 24px; }
+.acceso-forma { min-height: calc(100svh - 48px); padding: 16px; }
+.acceso-marca { align-self: center; }
+.acceso-marca .marca-logo { width: 220px; }
+.acceso-contenido { padding: 36px 0; }
+.acceso-encabezado h1 { font-size: 30px; }
+.texto-legal { max-width: 760px; margin: 0 auto; padding: 32px 24px; line-height: 1.7; }
+.texto-legal h1, .texto-legal h2 { margin: 24px 0 12px; }
+.texto-legal p { margin: 12px 0; }
+@media (max-width: 480px) { .acceso-main { padding: 16px; } .acceso-forma { padding: 8px; } }
